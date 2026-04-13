@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:todo_list/core/theme/button_size.dart';
+import 'package:todo_list/core/ui/buttons/primary_button.dart';
+import 'package:todo_list/core/utils/responsive.dart';
+
+import 'core/ui/buttons/secondary_button.dart';
 
 void main() {
   runApp(const MyApp());
@@ -41,6 +46,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    Responsive.init(context);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -48,13 +55,13 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Center(
         child: Column(
-          mainAxisAlignment: .center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+            PrimaryButton(onPressed: () {}, label: 'Confirm', size: ButtonSize.large),
+            SizedBox(height: 10,),
+            PrimaryButton(onPressed: () {}, label: 'Confirm', size: ButtonSize.medium, isLoading: true,),
+            SizedBox(height: 10,),
+          SecondaryButton(onPressed: () {}, label: 'Confirm', size: ButtonSize.small, isLoading: true,),
           ],
         ),
       ),
