@@ -98,7 +98,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   PrimaryButton(
                     onPressed: () {
                       if (_isFormValid) {
-                        // Registration logic
                       }
                     },
                     label: 'Register',

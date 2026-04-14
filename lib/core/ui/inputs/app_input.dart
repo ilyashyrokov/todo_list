@@ -61,8 +61,7 @@ class _AppInputState extends State<AppInput> {
     _controller.addListener(_validate);
     _focusNode.addListener(_onFocusChange);
     widget.compareController?.addListener(_validate);
-    
-    WidgetsBinding.instance.addPostFrameCallback((_) => _validate());
+
   }
 
   void _validate() {
@@ -171,7 +170,6 @@ class _AppInputState extends State<AppInput> {
           ),
           hintText: widget.hintText ?? _getDefaultHint(),
           errorText: widget.disabled ? null : _errorText,
-          contentPadding: EdgeInsets.only(top: 24.h, bottom: 8.h),
           hintStyle: AppTextStyles.body2.copyWith(color: hintColor),
           errorStyle: AppTextStyles.body4.copyWith(color: AppColors.error),
           disabledBorder: const UnderlineInputBorder(
