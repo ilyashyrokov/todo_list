@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/theme/button_size.dart';
+import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
+import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/core/utils/responsive.dart';
 
 import 'core/ui/buttons/secondary_button.dart';
@@ -57,11 +59,6 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            PrimaryButton(onPressed: () {}, label: 'Confirm', size: ButtonSize.large),
-            SizedBox(height: 10,),
-            PrimaryButton(onPressed: () {}, label: 'Confirm', size: ButtonSize.medium, isLoading: true,),
-            SizedBox(height: 10,),
-          SecondaryButton(onPressed: () {}, label: 'Confirm', size: ButtonSize.small, isLoading: true,),
           ],
         ),
       ),
