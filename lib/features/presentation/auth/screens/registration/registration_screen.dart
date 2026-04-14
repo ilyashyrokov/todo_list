@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/theme/app_values.dart';
@@ -7,7 +8,9 @@ import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/core/utils/responsive.dart';
-import 'package:todo_list/features/presentation/login/login_screen.dart';
+import 'package:todo_list/features/presentation/auth/provider/auth_provider.dart';
+import 'package:todo_list/features/presentation/auth/screens/login/login_screen.dart';
+
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -18,7 +21,9 @@ class RegistrationScreen extends StatefulWidget {
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
   final TextEditingController _passwordController = TextEditingController();
-  
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+
   bool _isNameValid = false;
   bool _isEmailValid = false;
   bool _isPasswordValid = false;
@@ -29,6 +34,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -75,11 +82,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   const SizedBox(height: 28),
                   AppInput(
                     type: AppInputType.name,
+                    controller: _nameController,
                     onValidated: (valid) => setState(() => _isNameValid = valid),
                   ),
                   const SizedBox(height: 28),
                   AppInput(
                     type: AppInputType.email,
+                    controller: _emailController,
                     onValidated: (valid) => setState(() => _isEmailValid = valid),
                   ),
                   const SizedBox(height: 28),
@@ -96,8 +105,20 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   ),
                   const SizedBox(height: 42),
                   PrimaryButton(
-                    onPressed: () {
+                    onPressed: ()async {
                       if (_isFormValid) {
+                        await context.read<AuthProvider>().signUp(
+                          _nameController.text,
+                          _emailController.text,
+                          _passwordController.text,
+                        );
+
+                        if (mounted) {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (context) => const LoginScreen()),
+                          );
+                        }
                       }
                     },
                     label: 'Register',

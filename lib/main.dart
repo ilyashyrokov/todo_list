@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:todo_list/core/theme/button_size.dart';
-import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
-import 'package:todo_list/core/ui/buttons/primary_button.dart';
-import 'package:todo_list/core/ui/inputs/app_input.dart';
-import 'package:todo_list/core/utils/responsive.dart';
-import 'package:todo_list/features/presentation/login/login_screen.dart';
-import 'package:todo_list/features/presentation/registration/registration_screen.dart';
-
-import 'core/ui/buttons/secondary_button.dart';
+import 'package:provider/provider.dart';
+import 'package:todo_list/features/presentation/auth/provider/auth_provider.dart';
+import 'package:todo_list/features/presentation/auth/repositories/auth_repository_impl.dart';
+import 'package:todo_list/features/presentation/auth/screens/login/login_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(AuthRepositoryImpl()),
+        ),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -21,11 +25,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
       home: const LoginScreen(),
     );
   }
 }
-
