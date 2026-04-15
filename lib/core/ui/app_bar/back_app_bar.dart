@@ -22,7 +22,7 @@ class BackAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       title: Text(
         title,
-        style: AppTextStyles.headline1.copyWith(
+        style: AppTextStyles.title1.copyWith(
           color: AppColors.gray800,
         ),
       ),

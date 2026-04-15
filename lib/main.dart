@@ -6,6 +6,7 @@ import 'package:todo_list/core/ui/buttons/icon_buttons/squared_button.dart';
 import 'package:todo_list/core/ui/desk_card/desk_card.dart';
 import 'package:todo_list/core/ui/navigation_app_bar/custom_navigation_app_bar.dart';
 import 'package:todo_list/core/utils/responsive.dart';
+import 'package:todo_list/features/presentation%20/desks/my_desk/screens/my_desk.dart';
 
 
 void main() {
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
 
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: MyDesk(),
     );
   }
 }

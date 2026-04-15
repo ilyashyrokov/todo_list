@@ -14,7 +14,7 @@ class ExitAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       title: Text(
         title,
-        style: AppTextStyles.headline2.copyWith(color: AppColors.gray800),
+        style: AppTextStyles.title2.copyWith(color: AppColors.gray800),
       ),
       centerTitle: false,
       actions: [
