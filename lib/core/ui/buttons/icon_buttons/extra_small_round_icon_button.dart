@@ -43,6 +43,8 @@ class ExtraSmallRoundIconButton extends StatelessWidget {
             return AppColors.gray400 ;
           }),
           shape: MaterialStateProperty.all(const CircleBorder()),
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: MaterialStateProperty.all(Colors.transparent),
         ),
         child: isLoading
             ? const RotatingLoader(

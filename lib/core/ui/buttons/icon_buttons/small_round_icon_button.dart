@@ -40,9 +40,11 @@ class SmallRoundIconButton extends StatelessWidget {
             if (states.contains(MaterialState.pressed)) {
               return AppColors.gray500;
             }
-            return AppColors.gray300;
+            return AppColors.gray100;
           }),
           shape: MaterialStateProperty.all(const CircleBorder()),
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: MaterialStateProperty.all(Colors.transparent),
         ),
         child: isLoading
             ? const RotatingLoader(
