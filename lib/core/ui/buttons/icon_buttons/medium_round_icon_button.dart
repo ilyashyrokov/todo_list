@@ -9,7 +9,6 @@ class MediumRoundIconButton extends StatelessWidget {
   final String iconPath;
   final bool isLoading;
   final bool isDisabled;
-  final bool isBackgroundGray;
 
   const MediumRoundIconButton({
     super.key,
@@ -17,7 +16,6 @@ class MediumRoundIconButton extends StatelessWidget {
     required this.iconPath,
     this.isLoading = false,
     this.isDisabled = false,
-    required this.isBackgroundGray,
   });
 
   @override
@@ -37,7 +35,7 @@ class MediumRoundIconButton extends StatelessWidget {
             if (states.contains(MaterialState.pressed)) {
               return AppColors.gray500;
             }
-            return isBackgroundGray? AppColors.gray300 : AppColors.gray100 ;
+            return AppColors.gray300;
           }),
           shape: MaterialStateProperty.all(const CircleBorder()),
         ),

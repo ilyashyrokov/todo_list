@@ -3,10 +3,12 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/big_round_icon_button.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/medium_round_icon_button.dart';
-import 'package:todo_list/core/ui/buttons/icon_buttons/small_round_icon_button.dart';
+import 'package:todo_list/core/ui/buttons/icon_buttons/extra_small_round_icon_button.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/squared_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
+import 'package:todo_list/core/ui/desk_card/desk_card.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
+import 'package:todo_list/core/ui/navigation_app_bar/custom_navigation_app_bar.dart';
 import 'package:todo_list/core/utils/responsive.dart';
 
 import 'core/ui/buttons/secondary_button.dart';
@@ -70,15 +72,8 @@ class _MyHomePageState extends State<MyHomePage> {
               iconPath: 'assets/icons/Plus.svg',
               isLoading: true,),
             SquaredButton(onPressed: () {}, iconPath: 'assets/icons/Plus.svg',),
-            MediumRoundIconButton(
-              onPressed: () {},
-              iconPath: 'assets/icons/Plus.svg',
-              isBackgroundGray: true,),
-            MediumRoundIconButton(
-              onPressed: () {},
-              iconPath: 'assets/icons/Plus.svg',
-              isBackgroundGray: false,),
-            SmallRoundIconButton(onPressed: (){}, iconPath: 'assets/icons/Back.svg')
+            CustomBottomNavBar(currentIndex: 0, onTap: (int p1) {  },),
+            DeskCard(text: 'sss',),
           ],
         ),
       ),

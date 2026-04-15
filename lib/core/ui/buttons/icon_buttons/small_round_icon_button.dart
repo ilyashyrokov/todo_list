@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
+import 'package:todo_list/core/theme/app_effects.dart';
 import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
 import 'package:todo_list/core/utils/responsive.dart';
 
@@ -20,9 +21,13 @@ class SmallRoundIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 34,
-      height: 34,
+    return Container(
+      width: 42,
+      height: 42,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [AppEffects.shadow1],
+      ),
       child: ElevatedButton(
         onPressed: (isDisabled || isLoading) ? null : onPressed,
         style: ButtonStyle(
@@ -35,7 +40,7 @@ class SmallRoundIconButton extends StatelessWidget {
             if (states.contains(MaterialState.pressed)) {
               return AppColors.gray500;
             }
-            return AppColors.gray300 ;
+            return AppColors.gray300;
           }),
           shape: MaterialStateProperty.all(const CircleBorder()),
         ),
