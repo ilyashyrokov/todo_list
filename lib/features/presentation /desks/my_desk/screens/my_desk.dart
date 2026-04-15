@@ -1,18 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:todo_list/core/ui/app_bar/exit_app_bar.dart';
+import 'package:todo_list/core/ui/buttons/icon_buttons/big_round_icon_button.dart';
+import 'package:todo_list/core/utils/responsive.dart';
 
-class MyDesk extends StatefulWidget {
+class MyDesk extends StatelessWidget {
   const MyDesk({super.key});
 
   @override
-  State<MyDesk> createState() => _MyDeskState();
-}
-
-class _MyDeskState extends State<MyDesk> {
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: ExitAppBar(title: 'My desk', onPressed: () {  },),
+    return Stack(
+      children: [
+        Column(
+          children: [
+            Container(
+              width: double.infinity,
+              height: 388.h,
+              decoration: BoxDecoration(
+                  image: DecorationImage(
+                    fit: BoxFit.cover,
+                      image: AssetImage('assets/images/Mask group.png')
+                  )
+              ),
+            ),
+          ],
+        ),
+        // FloatingActionButton
+        Positioned(
+          bottom: 0.h,
+          right: 0.w,
+          child: BigRoundIconButton(onPressed: () {  }, iconPath: 'assets/icons/Plus.svg',),
+        ),
+      ],
     );
   }
 }

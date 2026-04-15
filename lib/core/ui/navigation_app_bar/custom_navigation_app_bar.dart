@@ -8,6 +8,12 @@ class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;
 
+  static const List<String> labels = [
+    'My desk',
+    'Users desks',
+    'Followed',
+  ];
+
   const CustomBottomNavBar({
     super.key,
     required this.currentIndex,
@@ -41,17 +47,17 @@ class CustomBottomNavBar extends StatelessWidget {
         children: [
           _buildItem(
             index: 0,
-            label: 'My desk',
+            label: labels[0],
             iconPath: 'assets/icons/My desk.svg',
           ),
           _buildItem(
             index: 1,
-            label: 'Users desks',
+            label: labels[1],
             iconPath: 'assets/icons/Users desks.svg',
           ),
           _buildItem(
             index: 2,
-            label: 'Followed',
+            label: labels[2],
             iconPath: 'assets/icons/Subscribers.svg',
           ),
         ],

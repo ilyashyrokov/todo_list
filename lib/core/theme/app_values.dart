@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:todo_list/core/utils/responsive.dart';
 
 class AppValues {
 
-  static const EdgeInsets authScreenPadding = EdgeInsets.fromLTRB(
-    24.0,
-    36.0,
-    24.0,
-    74.0,
+  static EdgeInsets authScreenPadding = EdgeInsets.fromLTRB(
+    24.0.w,
+    36.0.h,
+    24.0.w,
+    74.0.h,
   );
 
-  static const EdgeInsets screenPadding = EdgeInsets.fromLTRB(
-    16.0,
-    12.0,
-    16.0,
-    12.0,
+  static EdgeInsets screenPadding = EdgeInsets.fromLTRB(
+    16.0.w,
+    12.0.h,
+    16.0.w,
+    12.0.h,
   );
 
 
