@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
+import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/extra_small_round_icon_button.dart';
+import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/utils/responsive.dart';
+import 'package:todo_list/features/presentation%20/desks/ui/input/modal_input.dart';
 
 class ColumnModal extends StatefulWidget {
   final String title;
@@ -23,39 +26,49 @@ class ColumnModal extends StatefulWidget {
 }
 
 class _ColumnModalState extends State<ColumnModal> {
-  late TextEditingController _controller;
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      backgroundColor: AppColors.gray100,
+      insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
-      child: Padding(
-        padding: EdgeInsetsGeometry.fromLTRB(24.w, 32.h, 24.w, 40.h),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(24.w),
         child: Form(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    widget.title,
-                    style: AppTextStyles.title2.copyWith(
-                      color: AppColors.gray800,
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: AppTextStyles.title2.copyWith(
+                        color: AppColors.gray800,
+                      ),
                     ),
                   ),
                   ExtraSmallRoundIconButton(
-                    onPressed: () {},
+                    onPressed: () => Navigator.of(context).pop(),
                     iconPath: 'assets/icons/Close.svg',
                   ),
                 ],
               ),
-              SizedBox(height: 28),
-              SizedBox(width: double.infinity, child: TextField(
-                controller: _controller,
-
-              )),
+              SizedBox(height: 28.h),
+              ModalInput(hintText: widget.hintText),
+              SizedBox(height: 28.h),
+              SizedBox(
+                width: double.infinity,
+                child: PrimaryButton(
+                    onPressed: widget.onPressed,
+                    label: widget.buttonText,
+                    size: ButtonSize.medium,
+                    isDisabled: true,
+                ),
+              )
             ],
           ),
         ),
