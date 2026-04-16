@@ -15,19 +15,31 @@ class MyDesk extends StatelessWidget {
               width: double.infinity,
               height: 388.h,
               decoration: BoxDecoration(
-                  image: DecorationImage(
-                    fit: BoxFit.cover,
-                      image: AssetImage('assets/images/Mask group.png')
-                  )
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/images/Mask group.png'),
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsetsGeometry.symmetric(
+                  horizontal: 26.w,
+                  vertical: 24.h,
+                ),
+                child: ListView.builder(
+                  itemBuilder: (context, index) => Container(),
+                  itemCount: 0,
+                ),
               ),
             ),
           ],
         ),
-        // FloatingActionButton
         Positioned(
           bottom: 0.h,
           right: 0.w,
-          child: BigRoundIconButton(onPressed: () {  }, iconPath: 'assets/icons/Plus.svg',),
+          child: BigRoundIconButton(
+            onPressed: () {},
+            iconPath: 'assets/icons/Plus.svg',
+          ),
         ),
       ],
     );
