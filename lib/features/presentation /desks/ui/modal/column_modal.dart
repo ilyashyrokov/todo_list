@@ -4,8 +4,8 @@ import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/extra_small_round_icon_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
+import 'package:todo_list/core/ui/inputs/input_without_label.dart';
 import 'package:todo_list/core/utils/responsive.dart';
-import 'package:todo_list/features/presentation%20/desks/ui/input/modal_input.dart';
 
 class ColumnModal extends StatefulWidget {
   final String title;
@@ -58,7 +58,7 @@ class _ColumnModalState extends State<ColumnModal> {
                 ],
               ),
               SizedBox(height: 28.h),
-              ModalInput(hintText: widget.hintText),
+              InputWithoutLabel(hintText: widget.hintText, isDisabled: false),
               SizedBox(height: 28.h),
               SizedBox(
                 width: double.infinity,
