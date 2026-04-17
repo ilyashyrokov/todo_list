@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:todo_list/core/theme/app_values.dart';
 import 'package:todo_list/core/ui/app_bar/exit_app_bar.dart';
 import 'package:todo_list/core/ui/navigation_app_bar/custom_navigation_app_bar.dart';
 import 'package:todo_list/core/utils/responsive.dart';
+import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
+import 'package:todo_list/features/presentation%20/auth/screens/login/login_screen.dart';
 import 'package:todo_list/features/presentation%20/desks/my_desk/screens/my_desk.dart';
 import 'package:todo_list/features/presentation%20/desks/users_desk/users_desk.dart';
 
@@ -31,15 +34,25 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight),
-          child: ExitAppBar(
-            title: CustomBottomNavBar.labels[_currentIndex],
-            onPressed: () {},
-          ),
+        child: ExitAppBar(
+          title: CustomBottomNavBar.labels[_currentIndex],
+          onPressed: () async {
+            await context.read<AuthProvider>().logout();
+
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const LoginScreen()),
+            );
+          },
+        ),
       ),
       body: SafeArea(
         child: Padding(
           padding: AppValues.screenPadding,
-          child: IndexedStack(index: _currentIndex, children: _screens),
+          child: IndexedStack(
+            index: _currentIndex,
+            children: _screens,
+          ),
         ),
       ),
       bottomNavigationBar: CustomBottomNavBar(

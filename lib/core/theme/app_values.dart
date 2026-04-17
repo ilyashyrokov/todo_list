@@ -17,6 +17,13 @@ class AppValues {
     12.0.h,
   );
 
+  static EdgeInsets appBarPadding = EdgeInsets.fromLTRB(
+    16.w,
+    0.h,
+    16.0.w,
+    0.h,
+  );
+
 
   static const double containerRadius = 24.0;
 }

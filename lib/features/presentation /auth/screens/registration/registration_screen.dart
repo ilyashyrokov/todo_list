@@ -8,8 +8,9 @@ import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/core/utils/responsive.dart';
-import 'package:todo_list/features/presentation/auth/provider/auth_provider.dart';
-import 'package:todo_list/features/presentation/auth/screens/login/login_screen.dart';
+import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
+import 'package:todo_list/features/presentation%20/desks/my_desk/screens/my_desk.dart';
+import 'package:todo_list/features/presentation%20/main_screen.dart';
 
 
 class RegistrationScreen extends StatefulWidget {
@@ -68,7 +69,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   topRight: Radius.circular(AppValues.containerRadius),
                 ),
               ),
-              padding: AppValues.screenPadding,
+              padding: AppValues.authScreenPadding,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,7 +117,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         if (mounted) {
                           Navigator.pushReplacement(
                             context,
-                            MaterialPageRoute(builder: (context) => const LoginScreen()),
+                            MaterialPageRoute(
+                              builder: (context) => const MyDesk(),
+                            ),
                           );
                         }
                       }
@@ -141,7 +144,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const LoginScreen(),
+                              builder: (context) => const MainScreen(),
                             ),
                           );
                         },

@@ -8,8 +8,9 @@ import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/core/utils/responsive.dart';
-import 'package:todo_list/features/presentation/auth/provider/auth_provider.dart';
-import 'package:todo_list/features/presentation/auth/screens/registration/registration_screen.dart';
+import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
+import 'package:todo_list/features/presentation%20/auth/screens/registration/registration_screen.dart';
+import 'package:todo_list/features/presentation%20/main_screen.dart';
 
 
 class LoginScreen extends StatefulWidget {
@@ -64,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   topRight: Radius.circular(AppValues.containerRadius),
                 ),
               ),
-              padding: AppValues.screenPadding,
+              padding: AppValues.authScreenPadding,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,6 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 50),
                   PrimaryButton(
+                    isLoading: authProvider.isLoading,
                     onPressed: () async {
                       if (_isFormValid) {
                         final success = await context.read<AuthProvider>().login(
@@ -98,9 +100,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         if (mounted) {
                           if (success) {
-                            // TODO: Навигация на главный экран после успешного входа
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Login successful!')),
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const MainScreen(),
+                              ),
                             );
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -115,8 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     label: 'Log in',
                     size: ButtonSize.large,
-                    isDisabled: !_isFormValid || authProvider.isLoading,
-                    isLoading: authProvider.isLoading,
+                    isDisabled: !_isFormValid,
                   ),
                   const SizedBox(height: 18),
                   Row(
