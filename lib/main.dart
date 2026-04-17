@@ -1,11 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:todo_list/core/ui/app_bar/back_app_bar.dart';
-import 'package:todo_list/core/ui/app_bar/exit_app_bar.dart';
-import 'package:todo_list/core/ui/buttons/icon_buttons/big_round_icon_button.dart';
-import 'package:todo_list/core/ui/buttons/icon_buttons/squared_button.dart';
-import 'package:todo_list/core/ui/desk_card/desk_card.dart';
-import 'package:todo_list/core/ui/inputs/input_without_label.dart';
-import 'package:todo_list/core/ui/navigation_app_bar/custom_navigation_app_bar.dart';
 import 'package:todo_list/core/utils/responsive.dart';
 
 
@@ -64,17 +57,6 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            BigRoundIconButton(onPressed: () {},
-              iconPath: 'assets/icons/Plus.svg',
-              isLoading: true,),
-            ExitAppBar(title: 'WW', onPressed: () {  },),
-            BackAppBar(title: 'WW', onPressed: () {  },),
-            SquaredButton(onPressed: () {}, iconPath: 'assets/icons/Plus.svg',),
-            CustomBottomNavBar(currentIndex: 0, onTap: (int p1) {  },),
-            DeskCard(text: 'sss',),
-            InputWithoutLabel(hintText: 'sdwd', isDisabled: false,),
-            InputWithoutLabel(hintText: 'sdwd', isDisabled: true,),
-            InputWithoutLabel(hintText: 'sdwd', isDisabled: false,),
           ],
         ),
       ),
