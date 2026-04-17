@@ -4,11 +4,12 @@ import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/utils/responsive.dart';
 
-enum AppInputType { email, password, name }
+enum AppInputType { email, password, name, passwordConfirm }
 
 class AppInput extends StatefulWidget {
   final AppInputType type;
   final TextEditingController? controller;
+  final TextEditingController? compareController;
   final String? initialValue;
   final String? hintText;
   final String? labelText;
@@ -24,6 +25,7 @@ class AppInput extends StatefulWidget {
     super.key,
     required this.type,
     this.controller,
+    this.compareController,
     this.initialValue,
     this.hintText,
     this.labelText,
@@ -45,7 +47,7 @@ class _AppInputState extends State<AppInput> {
   late FocusNode _focusNode;
   String? _errorText;
   bool _isValid = false;
-  bool _isObscured = false;
+  bool _isObscured = true;
 
   @override
   void initState() {
@@ -54,10 +56,12 @@ class _AppInputState extends State<AppInput> {
         widget.controller ?? TextEditingController(text: widget.initialValue);
     _focusNode = widget.focusNode ?? FocusNode();
 
-    _isObscured = false;
+    _isObscured = true;
 
     _controller.addListener(_validate);
     _focusNode.addListener(_onFocusChange);
+    widget.compareController?.addListener(_validate);
+
   }
 
   void _validate() {
@@ -79,7 +83,16 @@ class _AppInputState extends State<AppInput> {
         if (widget.required && value.isEmpty) {
           error = 'Enter your password';
         } else if (value.isNotEmpty && value.length < 6) {
-          error = 'Password field must be at leat 5 characters';
+          error = 'Password must be at least 6 characters';
+        }
+        break;
+      case AppInputType.passwordConfirm:
+        if (widget.required && value.isEmpty) {
+          error = 'Confirm your password';
+        } else if (value.isNotEmpty &&
+            widget.compareController != null &&
+            value != widget.compareController!.text) {
+          error = 'Passwords do not match';
         }
         break;
       case AppInputType.name:
@@ -113,6 +126,7 @@ class _AppInputState extends State<AppInput> {
 
   @override
   void dispose() {
+    widget.compareController?.removeListener(_validate);
     if (widget.controller == null) _controller.dispose();
     if (widget.focusNode == null) _focusNode.dispose();
     super.dispose();
@@ -120,11 +134,15 @@ class _AppInputState extends State<AppInput> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isPassword = widget.type == AppInputType.password;
+    final bool isPassword = widget.type == AppInputType.password ||
+        widget.type == AppInputType.passwordConfirm;
+
+    final bool showSuccess = _isValid && 
+        (widget.type == AppInputType.email || widget.type == AppInputType.passwordConfirm);
 
     final Color mainColor = widget.disabled
         ? AppColors.gray500
-        : (_errorText != null ? AppColors.error : (_isValid
+        : (_errorText != null ? AppColors.error : (showSuccess
         ? AppColors.success
         : AppColors.gray800));
 
@@ -143,25 +161,28 @@ class _AppInputState extends State<AppInput> {
         keyboardType: _getKeyboardType(),
         style: AppTextStyles.body2.copyWith(color: mainColor),
         decoration: InputDecoration(
-          hintText: widget.hintText ?? _getDefaultHint(),
           labelText: widget.labelText ?? _getDefaultLabel(),
-          errorText: widget.disabled ? null : _errorText,
           floatingLabelBehavior: FloatingLabelBehavior.always,
-          labelStyle: AppTextStyles.headline4.copyWith(
-              color: AppColors.gray800),
+          labelStyle: AppTextStyles.headline4.copyWith(color: AppColors.gray700, fontSize: 21),
+          floatingLabelStyle: AppTextStyles.headline4.copyWith(
+            color: AppColors.gray700,
+            fontSize: 18.sp,
+          ),
+          hintText: widget.hintText ?? _getDefaultHint(),
+          errorText: widget.disabled ? null : _errorText,
           hintStyle: AppTextStyles.body2.copyWith(color: hintColor),
           errorStyle: AppTextStyles.body4.copyWith(color: AppColors.error),
-          disabledBorder: UnderlineInputBorder(
+          disabledBorder: const UnderlineInputBorder(
               borderSide: BorderSide(color: AppColors.gray500)),
           enabledBorder: UnderlineInputBorder(
             borderSide: BorderSide(
-                color: _isValid ? AppColors.success : AppColors.gray600),
+                color: showSuccess ? AppColors.success : AppColors.gray600),
           ),
           focusedBorder: UnderlineInputBorder(
             borderSide: BorderSide(
-                color: _isValid ? AppColors.success : AppColors.gray800),
+                color: showSuccess ? AppColors.success : AppColors.gray800),
           ),
-          suffixIcon: _buildSuffixIcon(mainColor),
+          suffixIcon: _buildSuffixIcon(mainColor, showSuccess),
           suffixIconConstraints: BoxConstraints(
               minHeight: 20.h, minWidth: 20.w),
         ),
@@ -170,22 +191,15 @@ class _AppInputState extends State<AppInput> {
     );
   }
 
-  Widget? _buildSuffixIcon(Color color) {
+  Widget? _buildSuffixIcon(Color color, bool showSuccess) {
     if (widget.disabled) return null;
 
-    if (_isValid) {
-      return Padding(
-        padding: EdgeInsets.only(top: 20.h),
-        child: SvgPicture.asset(
-            'assets/icons/Check.svg', width: 20.w, height: 20.h),
-      );
-    }
+    final List<Widget> icons = [];
 
-    if (widget.type == AppInputType.password) {
-      return GestureDetector(
-        onTap: () => setState(() => _isObscured = !_isObscured),
-        child: Padding(
-          padding: EdgeInsets.only(top: 20.h),
+    if (widget.type == AppInputType.password || widget.type == AppInputType.passwordConfirm) {
+      icons.add(
+        GestureDetector(
+          onTap: () => setState(() => _isObscured = !_isObscured),
           child: SvgPicture.asset(
             _isObscured
                 ? 'assets/icons/eye closed.svg'
@@ -197,7 +211,28 @@ class _AppInputState extends State<AppInput> {
         ),
       );
     }
-    return null;
+
+    if (showSuccess) {
+      if (icons.isNotEmpty) icons.add(SizedBox(width: 8.w));
+      icons.add(
+        SvgPicture.asset(
+          'assets/icons/Check.svg', 
+          width: 20.w, 
+          height: 20.h
+        ),
+      );
+    }
+
+    if (icons.isEmpty) return null;
+
+    return Padding(
+      padding: EdgeInsets.only(top: 16.h),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: icons,
+      ),
+    );
   }
 
   TextInputType _getKeyboardType() {
@@ -205,6 +240,7 @@ class _AppInputState extends State<AppInput> {
       case AppInputType.email:
         return TextInputType.emailAddress;
       case AppInputType.password:
+      case AppInputType.passwordConfirm:
         return TextInputType.visiblePassword;
       case AppInputType.name:
         return TextInputType.name;
@@ -219,6 +255,8 @@ class _AppInputState extends State<AppInput> {
         return 'Enter your password';
       case AppInputType.name:
         return 'Enter your name';
+      case AppInputType.passwordConfirm:
+        return 'Enter your password again';
     }
   }
 
@@ -230,6 +268,8 @@ class _AppInputState extends State<AppInput> {
         return 'Password';
       case AppInputType.name:
         return 'Name';
+      case AppInputType.passwordConfirm:
+        return 'Password again';
     }
   }
 }
