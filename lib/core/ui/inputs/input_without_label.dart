@@ -5,13 +5,13 @@ import 'package:todo_list/core/theme/app_text_styles.dart';
 class InputWithoutLabel extends StatefulWidget {
   final String hintText;
   final bool isDisabled;
-  final TextEditingController? controller; // Параметр для передачи контроллера извне
+  final TextEditingController? controller;
 
   const InputWithoutLabel({
     super.key,
     required this.hintText,
     required this.isDisabled,
-    this.controller, // Теперь контроллер можно передавать извне
+    this.controller,
   });
 
   @override
@@ -24,13 +24,11 @@ class _InputWithoutLabelState extends State<InputWithoutLabel> {
   @override
   void initState() {
     super.initState();
-    // Используем переданный контроллер, если он есть, или создаем новый
     _controller = widget.controller ?? TextEditingController();
   }
 
   @override
   void dispose() {
-    // Не нужно освобождать контроллер, если он был передан извне
     if (widget.controller == null) {
       _controller.dispose();
     }
