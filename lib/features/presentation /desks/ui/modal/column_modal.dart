@@ -12,6 +12,7 @@ class ColumnModal extends StatefulWidget {
   final String hintText;
   final String buttonText;
   final VoidCallback onPressed;
+  final TextEditingController controller;
 
   const ColumnModal({
     super.key,
@@ -19,14 +20,15 @@ class ColumnModal extends StatefulWidget {
     required this.hintText,
     required this.buttonText,
     required this.onPressed,
+    required this.controller,
   });
 
   @override
   State<ColumnModal> createState() => _ColumnModalState();
 }
 
-class _ColumnModalState extends State<ColumnModal> {
 
+class _ColumnModalState extends State<ColumnModal> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -58,17 +60,28 @@ class _ColumnModalState extends State<ColumnModal> {
                 ],
               ),
               SizedBox(height: 28.h),
-              InputWithoutLabel(hintText: widget.hintText, isDisabled: false),
+              InputWithoutLabel(
+                hintText: widget.hintText,
+                isDisabled: false,
+                controller: widget.controller,
+              ),
               SizedBox(height: 28.h),
-              SizedBox(
-                width: double.infinity,
-                child: PrimaryButton(
-                    onPressed: widget.onPressed,
-                    label: widget.buttonText,
-                    size: ButtonSize.medium,
-                    isDisabled: true,
-                ),
-              )
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: widget.controller,
+                builder: (context, value, child) {
+                  return SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      onPressed: () {
+                        widget.onPressed();
+                      },
+                      label: widget.buttonText,
+                      size: ButtonSize.medium,
+                      isDisabled: value.text.isEmpty,
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
