@@ -25,7 +25,7 @@ class SecondaryButton extends StatefulWidget {
   });
 
   @override
-  _SecondaryButtonState createState() => _SecondaryButtonState();
+  State<SecondaryButton> createState() => _SecondaryButtonState();
 }
 
 class _SecondaryButtonState extends State<SecondaryButton>
@@ -36,18 +36,18 @@ class _SecondaryButtonState extends State<SecondaryButton>
     return ElevatedButton(
       onPressed: widget.isDisabled ? null : widget.onPressed,
       style: ButtonStyle(
-        elevation: MaterialStateProperty.all(0),
-        fixedSize: MaterialStateProperty.all(
+        elevation: WidgetStateProperty.all(0),
+        fixedSize: WidgetStateProperty.all(
           Size(widget.size.responsiveWidth, widget.size.responsiveHeight),
         ),
-        backgroundColor: MaterialStateProperty.resolveWith<Color?>((states) {
-          if (states.contains(MaterialState.pressed)) {
+        backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+          if (states.contains(WidgetState.pressed)) {
             return AppColors.gray600;
           } else {
             return AppColors.gray300;
           }
         }),
-        shape: MaterialStateProperty.all(
+        shape: WidgetStateProperty.all(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
       ),

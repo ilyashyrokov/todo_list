@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_effects.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 
 class DeskCard extends StatelessWidget {
   final String text;
@@ -22,12 +21,12 @@ class DeskCard extends StatelessWidget {
       onTap: onTap,
       onLongPress: onLongPress,
       child: Container(
-        width: 311.w,
-        height: 76.h,
-        padding: EdgeInsets.all(24.r),
+        width: 311,
+        height: 76,
+        padding: EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: AppColors.gray100,
-          borderRadius: BorderRadius.circular(24.r),
+          borderRadius: BorderRadius.circular(24),
           boxShadow: [ AppEffects.shadow1
           ],
         ),

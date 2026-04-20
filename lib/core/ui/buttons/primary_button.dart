@@ -27,7 +27,7 @@ class PrimaryButton extends StatefulWidget {
   });
 
   @override
-  _PrimaryButtonState createState() => _PrimaryButtonState();
+  State<PrimaryButton> createState() => _PrimaryButtonState();
 }
 
 class _PrimaryButtonState extends State<PrimaryButton> with SingleTickerProviderStateMixin {
@@ -36,22 +36,22 @@ class _PrimaryButtonState extends State<PrimaryButton> with SingleTickerProvider
     return ElevatedButton(
       onPressed: widget.isDisabled ? null : widget.onPressed,
       style: ButtonStyle(
-        elevation: MaterialStateProperty.all(0),
-        fixedSize: MaterialStateProperty.all(Size(
+        elevation: WidgetStateProperty.all(0),
+        fixedSize: WidgetStateProperty.all(Size(
           widget.size.responsiveWidth,
           widget.size.responsiveHeight,
         )),
-        backgroundColor: MaterialStateProperty.resolveWith<Color?>(
+        backgroundColor: WidgetStateProperty.resolveWith<Color?>(
               (states) {
-            if (states.contains(MaterialState.pressed)) {
+            if (states.contains(WidgetState.pressed)) {
               return AppColors.gray700;
-            } else if (states.contains(MaterialState.disabled)) {
+            } else if (states.contains(WidgetState.disabled)) {
               return AppColors.gray500;
             }
             return AppColors.gray800;
           },
         ),
-        shape: MaterialStateProperty.all(
+        shape: WidgetStateProperty.all(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
       ),

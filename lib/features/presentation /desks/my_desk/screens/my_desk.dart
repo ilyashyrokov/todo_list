@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/big_round_icon_button.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 import 'package:todo_list/features/presentation%20/desks/ui/desk_card/desk_card.dart';
 import 'package:todo_list/features/presentation%20/desks/ui/modal/column_modal.dart';
 import 'package:todo_list/features/presentation%20/desks/utils/show_dialog.dart';
@@ -36,7 +35,7 @@ class _MyDeskState extends State<MyDesk> {
           children: [
             Container(
               width: double.infinity,
-              height: 388.h,
+              height: 388,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   fit: BoxFit.cover,
@@ -44,7 +43,7 @@ class _MyDeskState extends State<MyDesk> {
                 ),
               ),
               child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 26.w, vertical: 24.h),
+                padding: EdgeInsets.symmetric(horizontal: 26, vertical: 24),
                 itemCount: deskCards.length,
                 itemBuilder: (context, index) {
                   return DeskCard(
@@ -54,7 +53,7 @@ class _MyDeskState extends State<MyDesk> {
                 return Divider(
                   thickness: 0,
                   color: Colors.transparent,
-                  height: 12.h,
+                  height: 12,
                 );
               },
               ),
@@ -62,8 +61,8 @@ class _MyDeskState extends State<MyDesk> {
           ],
         ),
         Positioned(
-          bottom: 0.h,
-          right: 0.w,
+          bottom: 0,
+          right: 0,
           child: BigRoundIconButton(
             onPressed: () => showMyDialog(
               context,

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -24,19 +23,19 @@ class CustomBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        top: 20.h,
+        left: 20,
+        right: 20,
+        top: 20,
         bottom: MediaQuery.of(context).padding.bottom,
       ),
       decoration: BoxDecoration(
         color: AppColors.gray100,
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(24.r),
+          top: Radius.circular(24),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 20,
             offset: const Offset(0, -4),
           ),
@@ -82,10 +81,10 @@ class CustomBottomNavBar extends StatelessWidget {
           SvgPicture.asset(
             iconPath,
             colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-            width: 24.w,
-            height: 24.h,
+            width: 24,
+            height: 24,
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 4),
           Text(
             label,
             style: AppTextStyles.caption1.copyWith(

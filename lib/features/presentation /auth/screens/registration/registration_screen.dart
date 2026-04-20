@@ -7,7 +7,6 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
 import 'package:todo_list/features/presentation%20/desks/my_desk/screens/my_desk.dart';
 import 'package:todo_list/features/presentation%20/main_screen.dart';
@@ -43,7 +42,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Responsive.init(context);
 
     return Scaffold(
       backgroundColor: AppColors.gray200,
@@ -60,61 +58,62 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(AppValues.containerRadius),
-                  topRight: Radius.circular(AppValues.containerRadius),
+            child: SingleChildScrollView(
+              child: Container(
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(AppValues.containerRadius),
+                    topRight: Radius.circular(AppValues.containerRadius),
+                  ),
                 ),
-              ),
-              padding: AppValues.authScreenPadding,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Registration',
-                    style: AppTextStyles.title1.copyWith(
-                      color: AppColors.gray800,
+                padding: AppValues.authScreenPadding,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Registration',
+                      style: AppTextStyles.title1.copyWith(
+                        color: AppColors.gray800,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 28),
-                  AppInput(
-                    type: AppInputType.name,
-                    controller: _nameController,
-                    onValidated: (valid) => setState(() => _isNameValid = valid),
-                  ),
-                  const SizedBox(height: 28),
-                  AppInput(
-                    type: AppInputType.email,
-                    controller: _emailController,
-                    onValidated: (valid) => setState(() => _isEmailValid = valid),
-                  ),
-                  const SizedBox(height: 28),
-                  AppInput(
-                    type: AppInputType.password,
-                    controller: _passwordController,
-                    onValidated: (valid) => setState(() => _isPasswordValid = valid),
-                  ),
-                  const SizedBox(height: 28),
-                  AppInput(
-                    type: AppInputType.passwordConfirm,
-                    compareController: _passwordController,
-                    onValidated: (valid) => setState(() => _isConfirmValid = valid),
-                  ),
-                  const SizedBox(height: 42),
-                  PrimaryButton(
-                    onPressed: ()async {
-                      if (_isFormValid) {
-                        await context.read<AuthProvider>().signUp(
-                          _nameController.text,
-                          _emailController.text,
-                          _passwordController.text,
-                        );
+                    const SizedBox(height: 28),
+                    AppInput(
+                      type: AppInputType.name,
+                      controller: _nameController,
+                      onValidated: (valid) => setState(() => _isNameValid = valid),
+                    ),
+                    const SizedBox(height: 28),
+                    AppInput(
+                      type: AppInputType.email,
+                      controller: _emailController,
+                      onValidated: (valid) => setState(() => _isEmailValid = valid),
+                    ),
+                    const SizedBox(height: 28),
+                    AppInput(
+                      type: AppInputType.password,
+                      controller: _passwordController,
+                      onValidated: (valid) => setState(() => _isPasswordValid = valid),
+                    ),
+                    const SizedBox(height: 28),
+                    AppInput(
+                      type: AppInputType.passwordConfirm,
+                      compareController: _passwordController,
+                      onValidated: (valid) => setState(() => _isConfirmValid = valid),
+                    ),
+                    const SizedBox(height: 42),
+                    PrimaryButton(
+                      onPressed: () async {
+                        if (_isFormValid) {
+                          await context.read<AuthProvider>().signUp(
+                            _nameController.text,
+                            _emailController.text,
+                            _passwordController.text,
+                          );
+                          if (!context.mounted) return;
 
-                        if (mounted) {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
@@ -122,38 +121,38 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                             ),
                           );
                         }
-                      }
-                    },
-                    label: 'Register',
-                    size: ButtonSize.large,
-                    isDisabled: !_isFormValid,
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Already have an account?',
-                        style: AppTextStyles.body1.copyWith(
-                          color: AppColors.gray700,
+                      },
+                      label: 'Register',
+                      size: ButtonSize.large,
+                      isDisabled: !_isFormValid,
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Already have an account?',
+                          style: AppTextStyles.body1.copyWith(
+                            color: AppColors.gray700,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      CustomTextButton(
-                        onPressed: () {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const MainScreen(),
-                            ),
-                          );
-                        },
-                        label: 'Log in',
-                        isDisabled: false,
-                      ),
-                    ],
-                  ),
-                ],
+                        const SizedBox(width: 8),
+                        CustomTextButton(
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const MainScreen(),
+                              ),
+                            );
+                          },
+                          label: 'Log in',
+                          isDisabled: false,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

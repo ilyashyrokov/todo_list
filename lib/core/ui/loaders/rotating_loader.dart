@@ -6,13 +6,13 @@ class RotatingLoader extends StatefulWidget {
   final String assetPath;
 
   const RotatingLoader({
-    Key? key,
+    super.key,
     this.size = 22.0,
     required this.assetPath,
-  }) : super(key: key);
+  });
 
   @override
-  _RotatingLoaderState createState() => _RotatingLoaderState();
+  State<RotatingLoader> createState() => _RotatingLoaderState();
 }
 
 class _RotatingLoaderState extends State<RotatingLoader> with SingleTickerProviderStateMixin {

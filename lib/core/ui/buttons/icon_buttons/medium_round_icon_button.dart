@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 
 class MediumRoundIconButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -26,25 +25,25 @@ class MediumRoundIconButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: (isDisabled || isLoading) ? null : onPressed,
         style: ButtonStyle(
-          elevation: MaterialStateProperty.all(0),
-          padding: MaterialStateProperty.all(EdgeInsets.zero),
-          backgroundColor: MaterialStateProperty.resolveWith<Color?>((states) {
+          elevation: WidgetStateProperty.all(0),
+          padding: WidgetStateProperty.all(EdgeInsets.zero),
+          backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
             if (isDisabled) {
               return AppColors.gray300;
             }
-            if (states.contains(MaterialState.pressed)) {
+            if (states.contains(WidgetState.pressed)) {
               return AppColors.gray500;
             }
             return AppColors.gray300;
           }),
-          shape: MaterialStateProperty.all(const CircleBorder()),
+          shape: WidgetStateProperty.all(const CircleBorder()),
         ),
         child: isLoading
             ? const RotatingLoader(
                 assetPath: 'assets/icons/Loading medium dark.svg',
                 size: 18,
               )
-            : SvgPicture.asset(iconPath, width: 18.w, height: 18.h),
+            : SvgPicture.asset(iconPath, width: 18, height: 18),
       ),
     );
   }

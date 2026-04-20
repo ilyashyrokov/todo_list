@@ -7,7 +7,6 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
 import 'package:todo_list/features/presentation%20/auth/screens/registration/registration_screen.dart';
 import 'package:todo_list/features/presentation%20/main_screen.dart';
@@ -38,7 +37,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Responsive.init(context);
     final authProvider = context.watch<AuthProvider>();
 
     return Scaffold(
@@ -56,49 +54,50 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(AppValues.containerRadius),
-                  topRight: Radius.circular(AppValues.containerRadius),
+            child: SingleChildScrollView(
+              child: Container(
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(AppValues.containerRadius),
+                    topRight: Radius.circular(AppValues.containerRadius),
+                  ),
                 ),
-              ),
-              padding: AppValues.authScreenPadding,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Log in',
-                    style: AppTextStyles.title1.copyWith(
-                      color: AppColors.gray800,
+                padding: AppValues.authScreenPadding,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Log in',
+                      style: AppTextStyles.title1.copyWith(
+                        color: AppColors.gray800,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 34),
-                  AppInput(
-                    type: AppInputType.email,
-                    controller: _emailController,
-                    onValidated: (valid) => setState(() => _isEmailValid = valid),
-                  ),
-                  const SizedBox(height: 34),
-                  AppInput(
-                    type: AppInputType.password,
-                    controller: _passwordController,
-                    onValidated: (valid) => setState(() => _isPasswordValid = valid),
-                  ),
-                  const SizedBox(height: 50),
-                  PrimaryButton(
-                    isLoading: authProvider.isLoading,
-                    onPressed: () async {
-                      if (_isFormValid) {
-                        final success = await context.read<AuthProvider>().login(
-                          _emailController.text,
-                          _passwordController.text,
-                        );
+                    const SizedBox(height: 34),
+                    AppInput(
+                      type: AppInputType.email,
+                      controller: _emailController,
+                      onValidated: (valid) => setState(() => _isEmailValid = valid),
+                    ),
+                    const SizedBox(height: 34),
+                    AppInput(
+                      type: AppInputType.password,
+                      controller: _passwordController,
+                      onValidated: (valid) => setState(() => _isPasswordValid = valid),
+                    ),
+                    const SizedBox(height: 50),
+                    PrimaryButton(
+                      isLoading: authProvider.isLoading,
+                      onPressed: () async {
+                        if (_isFormValid) {
+                          final success = await context.read<AuthProvider>().login(
+                            _emailController.text,
+                            _passwordController.text,
+                          );
+                          if (!context.mounted) return;
 
-                        if (mounted) {
                           if (success) {
                             Navigator.pushReplacement(
                               context,
@@ -115,39 +114,39 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                           }
                         }
-                      }
-                    },
-                    label: 'Log in',
-                    size: ButtonSize.large,
-                    isDisabled: !_isFormValid,
-                  ),
-                  const SizedBox(height: 18),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Don’t have an account?',
-                        style: AppTextStyles.body1.copyWith(
-                          color: AppColors.gray700,
+                      },
+                      label: 'Log in',
+                      size: ButtonSize.large,
+                      isDisabled: !_isFormValid,
+                    ),
+                    const SizedBox(height: 18),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Don’t have an account?',
+                          style: AppTextStyles.body1.copyWith(
+                            color: AppColors.gray700,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      CustomTextButton(
-                        onPressed: () {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const RegistrationScreen(),
-                            ),
-                          );
-                        },
-                        label: 'Sign up',
-                        isDisabled: false,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                ],
+                        const SizedBox(width: 8),
+                        CustomTextButton(
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const RegistrationScreen(),
+                              ),
+                            );
+                          },
+                          label: 'Sign up',
+                          isDisabled: false,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                ),
               ),
             ),
           ),

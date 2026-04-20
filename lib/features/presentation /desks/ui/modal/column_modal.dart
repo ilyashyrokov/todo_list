@@ -5,7 +5,6 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/extra_small_round_icon_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/input_without_label.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 
 class ColumnModal extends StatefulWidget {
   final String title;
@@ -33,11 +32,11 @@ class _ColumnModalState extends State<ColumnModal> {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: AppColors.gray100,
-      insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28.r)),
+      insetPadding: EdgeInsets.symmetric(horizontal: 16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(24.w),
+        padding: EdgeInsets.all(24),
         child: Form(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -59,13 +58,13 @@ class _ColumnModalState extends State<ColumnModal> {
                   ),
                 ],
               ),
-              SizedBox(height: 28.h),
+              SizedBox(height: 28),
               InputWithoutLabel(
                 hintText: widget.hintText,
                 isDisabled: false,
                 controller: widget.controller,
               ),
-              SizedBox(height: 28.h),
+              SizedBox(height: 28),
               ValueListenableBuilder<TextEditingValue>(
                 valueListenable: widget.controller,
                 builder: (context, value, child) {

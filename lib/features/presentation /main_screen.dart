@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:todo_list/core/theme/app_values.dart';
 import 'package:todo_list/core/ui/app_bar/exit_app_bar.dart';
 import 'package:todo_list/core/ui/navigation_app_bar/custom_navigation_app_bar.dart';
-import 'package:todo_list/core/utils/responsive.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
 import 'package:todo_list/features/presentation%20/auth/screens/login/login_screen.dart';
 import 'package:todo_list/features/presentation%20/desks/my_desk/screens/my_desk.dart';
@@ -29,18 +28,19 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Responsive.init(context);
-
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(kToolbarHeight),
+        preferredSize: const Size.fromHeight(kToolbarHeight),
         child: ExitAppBar(
           title: CustomBottomNavBar.labels[_currentIndex],
           onPressed: () async {
+            final navigator = Navigator.of(context);
+
             await context.read<AuthProvider>().logout();
 
-            Navigator.pushReplacement(
-              context,
+            if (!mounted) return;
+
+            navigator.pushReplacement(
               MaterialPageRoute(builder: (_) => const LoginScreen()),
             );
           },

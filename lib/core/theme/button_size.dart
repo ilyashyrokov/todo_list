@@ -1,5 +1,3 @@
-import 'package:todo_list/core/utils/responsive.dart';
-
 enum ButtonSize {
   large(width: 327.0, height: 54.0),
   medium(width: 295.0, height: 54.0),
@@ -10,6 +8,6 @@ enum ButtonSize {
   final double width;
   final double height;
 
-  double get responsiveWidth => width.w;
-  double get responsiveHeight => height.h;
+  double get responsiveWidth => width;
+  double get responsiveHeight => height;
 }
