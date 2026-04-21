@@ -58,8 +58,7 @@ class _AppInputState extends State<AppInput> {
     _focusNode = widget.focusNode ?? FocusNode();
 
     _focusNode.addListener(_onFocusChange);
-    
-    // Начальная валидация (без отображения ошибки)
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _validate(showError: false);
     });

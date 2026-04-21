@@ -9,19 +9,28 @@ class AuthProvider extends ChangeNotifier {
   AuthProvider(this.repository);
 
   bool _isLoading = false;
+
   bool get isLoading => _isLoading;
 
   String? _userName;
+
   String? get userName => _userName;
 
+  String? _userEmail;
+
+  String? get userEmail => _userEmail;
+
   bool _isLoggedIn = false;
+
   bool get isLoggedIn => _isLoggedIn;
 
   Future<void> signUp(String name, String email, String password) async {
     _isLoading = true;
     notifyListeners();
 
-    await repository.registerUser(UserModel(name: name, email: email, password: password));
+    await repository.registerUser(
+      UserModel(name: name, email: email, password: password),
+    );
 
     _isLoading = false;
     notifyListeners();
@@ -37,30 +46,47 @@ class AuthProvider extends ChangeNotifier {
 
     if (user != null && user.password == password) {
       _userName = user.name;
+      _userEmail = user.email;
       _isLoggedIn = true;
-      await _saveLoginState(true);
+      await _saveLoginState(true, email);
       notifyListeners();
       return true;
     }
     return false;
   }
 
-  Future<void> _saveLoginState(bool isLoggedIn) async {
+  Future<void> _saveLoginState(bool isLoggedIn, [String? email]) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isLoggedIn', isLoggedIn);
+    if (email != null) {
+      await prefs.setString('currentUserEmail', email);
+    } else if (!isLoggedIn) {
+      await prefs.remove('currentUserEmail');
+    }
   }
 
   Future<void> loadLoginState() async {
     final prefs = await SharedPreferences.getInstance();
     _isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
+    if (_isLoggedIn) {
+      _userEmail = prefs.getString('currentUserEmail');
+      if (_userEmail != null) {
+        final user = await repository.getUser(_userEmail!);
+        if (user != null) {
+          _userName = user.name;
+        }
+      }
+    }
     notifyListeners();
   }
 
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isLoggedIn', false);
+    await prefs.remove('currentUserEmail');
     _isLoggedIn = false;
     _userName = null;
+    _userEmail = null;
     notifyListeners();
   }
 }
