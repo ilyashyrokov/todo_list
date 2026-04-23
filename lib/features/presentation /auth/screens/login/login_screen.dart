@@ -8,6 +8,7 @@ import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
+import 'package:todo_list/features/presentation%20/auth/screens/registration/get_started_screen.dart';
 import 'package:todo_list/features/presentation%20/auth/screens/registration/registration_screen.dart';
 import 'package:todo_list/features/presentation%20/main_screen.dart';
 
@@ -102,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const MainScreen(),
+                                builder: (context) => const GetStartedScreen(),
                               ),
                             );
                           } else {
