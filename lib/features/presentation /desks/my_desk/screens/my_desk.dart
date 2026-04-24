@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -7,11 +6,11 @@ import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/big_round_icon_button.dart';
 import 'package:todo_list/features/presentation /auth/provider/auth_provider.dart';
-import 'package:todo_list/features/presentation /desks/models/desk_item.dart';
+import 'package:todo_list/features/presentation /desks/providers/my_desk_provider.dart';
 import 'package:todo_list/features/presentation /desks/ui/desk_card/desk_card.dart';
 import 'package:todo_list/features/presentation /desks/ui/modal/column_modal.dart';
 import 'package:todo_list/features/presentation /desks/utils/show_dialog.dart';
-import 'package:todo_list/features/presentation /desks/repositories/desk_repository.dart';
+import 'package:todo_list/features/presentation%20/desks/utils/edit_prayer.dart';
 
 class MyDesk extends StatefulWidget {
   const MyDesk({super.key});
@@ -21,51 +20,41 @@ class MyDesk extends StatefulWidget {
 }
 
 class _MyDeskState extends State<MyDesk> {
-  List<DeskItem> deskCards = [];
   final TextEditingController modalController = TextEditingController();
-  final DeskStorage _storage = DeskStorage();
 
   @override
   void initState() {
     super.initState();
-    _loadDesks();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadDesks());
   }
 
   Future<void> _loadDesks() async {
     final authProvider = context.read<AuthProvider>();
     final email = authProvider.userEmail;
     if (email != null) {
-      final desks = await _storage.loadDesks(email);
-      setState(() {
-        deskCards = desks;
-      });
+      context.read<DeskProvider>().loadDesks(email);
     }
   }
 
-  Future<void> _saveDesks() async {
+  void updateDeskCard(String id, String newText) {
     final email = context.read<AuthProvider>().userEmail;
     if (email != null) {
-      await _storage.saveDesks(email, deskCards);
+      context.read<DeskProvider>().updateDesk(email, id, newText);
     }
   }
 
   void addDeskCard(String text) {
-    setState(() {
-      deskCards.add(
-        DeskItem(
-          id: DateTime.now().microsecondsSinceEpoch.toString(),
-          text: text,
-        ),
-      );
-    });
-    _saveDesks();
+    final email = context.read<AuthProvider>().userEmail;
+    if (email != null) {
+      context.read<DeskProvider>().addDesk(email, text);
+    }
   }
 
   void deleteDeskCard(String id) {
-    setState(() {
-      deskCards.removeWhere((item) => item.id == id);
-    });
-    _saveDesks();
+    final email = context.read<AuthProvider>().userEmail;
+    if (email != null) {
+      context.read<DeskProvider>().deleteDesk(email, id);
+    }
   }
 
   @override
@@ -76,6 +65,9 @@ class _MyDeskState extends State<MyDesk> {
 
   @override
   Widget build(BuildContext context) {
+    final deskProvider = context.watch<DeskProvider>();
+    final deskCards = deskProvider.desks;
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -91,7 +83,9 @@ class _MyDeskState extends State<MyDesk> {
                     const SizedBox(height: 20),
                     Text(
                       "You haven't created any column.",
-                      style: AppTextStyles.headline3.copyWith(color: AppColors.gray800),
+                      style: AppTextStyles.headline3.copyWith(
+                        color: AppColors.gray800,
+                      ),
                     ),
                     const SizedBox(height: 22),
                     Align(
@@ -103,8 +97,7 @@ class _MyDeskState extends State<MyDesk> {
                           child: SvgPicture.asset('assets/icons/Arrow.svg'),
                         ),
                       ),
-                    )
-
+                    ),
                   ],
                 ),
               )
@@ -127,17 +120,31 @@ class _MyDeskState extends State<MyDesk> {
                   itemBuilder: (context, index) {
                     final item = deskCards[index];
 
-                    return DeskCard(
-                      key: ValueKey(item.id),
-                      cardKey: ValueKey(item.id),
-                      text: item.text,
-                      controller: TextEditingController(text: item.text),
-                      disabled: true,
-                      onDelete: () => deleteDeskCard(item.id),
+                    return Builder(
+                      builder: (itemContext) {
+                        return DeskCard(
+                          key: ValueKey(item.id),
+                          cardKey: ValueKey(item.id),
+                          text: item.text,
+                          isAutofocused: false,
+                          controller: TextEditingController(text: item.text),
+                          isDisabled: true,
+                          onDelete: () => deleteDeskCard(item.id),
+                          onLongPress: () {
+                            editPrayer(
+                              context,
+                              itemContext,
+                              item,
+                              onSave: (newText) => updateDeskCard(item.id, newText),
+                            );
+                          },
+                        );
+                      },
                     );
                   },
+
                   separatorBuilder: (context, index) =>
-                  const SizedBox(height: 12),
+                      const SizedBox(height: 12),
                 ),
               ),
           ],
@@ -145,7 +152,6 @@ class _MyDeskState extends State<MyDesk> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: BigRoundIconButton(
-
         onPressed: () => showMyDialog(
           context,
           ColumnModal(
@@ -163,7 +169,6 @@ class _MyDeskState extends State<MyDesk> {
             controller: modalController,
           ),
         ),
-
 
         iconPath: 'assets/icons/Plus.svg',
       ),

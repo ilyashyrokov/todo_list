@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
 import 'package:todo_list/features/presentation%20/auth/repositories/auth_repository_impl.dart';
 import 'package:todo_list/features/presentation%20/auth/screens/login/login_screen.dart';
-import 'package:todo_list/features/presentation%20/auth/screens/registration/get_started_screen.dart';
+import 'package:todo_list/features/presentation%20/desks/providers/my_desk_provider.dart';
 import 'package:todo_list/features/presentation%20/main_screen.dart';
 
 void main() {
@@ -12,6 +12,9 @@ void main() {
       providers: [
         ChangeNotifierProvider(
           create: (_) => AuthProvider(AuthRepositoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => DeskProvider(),
         ),
       ],
       child: const MyApp(),
@@ -36,7 +39,7 @@ class MyApp extends StatelessWidget {
           return Consumer<AuthProvider>(
             builder: (context, authProvider, child) {
               if (authProvider.isLoggedIn) {
-                return const GetStartedScreen();
+                return const MainScreen();
               } else {
                 return const LoginScreen();
               }

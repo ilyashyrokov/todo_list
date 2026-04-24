@@ -9,9 +9,11 @@ class DeskCard extends StatefulWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final TextEditingController? controller;
-  final bool disabled;
+  final bool isDisabled;
+  final bool isAutofocused;
   final Key cardKey;
   final VoidCallback? onDelete;
+  final ValueChanged<String>? onSubmitted;
 
   const DeskCard({
     super.key,
@@ -19,9 +21,11 @@ class DeskCard extends StatefulWidget {
     this.onTap,
     this.onLongPress,
     required this.controller,
-    required this.disabled,
+    required this.isDisabled,
     required this.cardKey,
     this.onDelete,
+    required this.isAutofocused,
+    this.onSubmitted,
   });
 
   @override
@@ -37,6 +41,14 @@ class _DeskCardState extends State<DeskCard>
   late AnimationController _animationController;
   late Animation<double> _animation;
 
+  @override
+  void didUpdateWidget(covariant DeskCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.text != oldWidget.text) {
+      _controller.text = widget.text;
+    }
+  }
   @override
   void initState() {
     super.initState();
@@ -116,9 +128,12 @@ class _DeskCardState extends State<DeskCard>
                 alignment: Alignment.centerLeft,
                 child: TextField(
                   controller: _controller,
+                  autofocus: widget.isAutofocused,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: widget.onSubmitted,
                   decoration: const InputDecoration(border: InputBorder.none),
                   cursorColor: AppColors.error,
-                  enabled: !widget.disabled,
+                  enabled: !widget.isDisabled,
                   style: AppTextStyles.headline1.copyWith(
                       color: AppColors.gray800),
                 ),
