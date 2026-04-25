@@ -5,6 +5,7 @@ import 'package:todo_list/features/presentation%20/auth/repositories/auth_reposi
 import 'package:todo_list/features/presentation%20/auth/screens/login/login_screen.dart';
 import 'package:todo_list/features/presentation%20/desks/providers/my_desk_provider.dart';
 import 'package:todo_list/features/presentation%20/main_screen.dart';
+import 'package:todo_list/features/presentation%20/prayers/providers/prayer_provider.dart';
 
 void main() {
   runApp(
@@ -15,6 +16,9 @@ void main() {
         ),
         ChangeNotifierProvider(
           create: (_) => DeskProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => PrayerProvider(),
         ),
       ],
       child: const MyApp(),

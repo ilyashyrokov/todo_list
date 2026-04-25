@@ -1,10 +1,9 @@
-// lib/features/presentation/desks/utils/edit_prayer.dart
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/utils/show_focused_item.dart';
 import 'package:todo_list/features/presentation%20/desks/models/desk_item.dart';
 import 'package:todo_list/features/presentation%20/desks/ui/desk_card/desk_card.dart';
 
-Future<void> editPrayer(
+Future<void> editColumn(
   BuildContext context,
   BuildContext itemContext,
   DeskItem item, {

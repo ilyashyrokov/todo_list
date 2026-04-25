@@ -12,7 +12,7 @@ class AppValues {
 
   static EdgeInsets screenPadding = EdgeInsets.fromLTRB(
     16.0,
-    12.0,
+    24.0,
     16.0,
     12.0,
   );

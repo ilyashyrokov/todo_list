@@ -1,16 +1,14 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import 'package:todo_list/core/theme/app_colors.dart';
-import 'package:todo_list/core/theme/app_text_styles.dart';
-import 'package:todo_list/core/ui/buttons/icon_buttons/big_round_icon_button.dart';
+import 'package:todo_list/core/ui/buttons/icon_buttons/add_icon_button.dart';
+import 'package:todo_list/core/ui/empty_screen_flag/empty_screen_flag.dart';
+import 'package:todo_list/core/ui/modal/column_modal.dart';
+import 'package:todo_list/core/utils/show_dialog.dart';
 import 'package:todo_list/features/presentation /auth/provider/auth_provider.dart';
 import 'package:todo_list/features/presentation /desks/providers/my_desk_provider.dart';
 import 'package:todo_list/features/presentation /desks/ui/desk_card/desk_card.dart';
-import 'package:todo_list/features/presentation /desks/ui/modal/column_modal.dart';
-import 'package:todo_list/features/presentation /desks/utils/show_dialog.dart';
-import 'package:todo_list/features/presentation%20/desks/utils/edit_prayer.dart';
+import 'package:todo_list/features/presentation%20/desks/utils/edit_column.dart';
+import 'package:todo_list/features/presentation%20/prayers/screens/prayer_screen.dart';
 
 class MyDesk extends StatefulWidget {
   const MyDesk({super.key});
@@ -73,34 +71,7 @@ class _MyDeskState extends State<MyDesk> {
         child: Column(
           children: [
             if (deskCards.isEmpty)
-              SizedBox(
-                width: double.infinity,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 143),
-                    SvgPicture.asset('assets/icons/sketch.svg'),
-                    const SizedBox(height: 20),
-                    Text(
-                      "You haven't created any column.",
-                      style: AppTextStyles.headline3.copyWith(
-                        color: AppColors.gray800,
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 106),
-                        child: Transform.rotate(
-                          angle: math.pi / 18,
-                          child: SvgPicture.asset('assets/icons/Arrow.svg'),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )
+              EmptyScreenFlag(label: "You haven't created any column.")
             else
               Container(
                 width: double.infinity,
@@ -128,14 +99,26 @@ class _MyDeskState extends State<MyDesk> {
                           text: item.text,
                           isAutofocused: false,
                           controller: TextEditingController(text: item.text),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => PrayersScreen(
+                                  title: item.text,
+                                  deskKey: ValueKey(item.id),
+                                ),
+                              ),
+                            );
+                          },
                           isDisabled: true,
                           onDelete: () => deleteDeskCard(item.id),
                           onLongPress: () {
-                            editPrayer(
+                            editColumn(
                               context,
                               itemContext,
                               item,
-                              onSave: (newText) => updateDeskCard(item.id, newText),
+                              onSave: (newText) =>
+                                  updateDeskCard(item.id, newText),
                             );
                           },
                         );
@@ -151,12 +134,12 @@ class _MyDeskState extends State<MyDesk> {
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: BigRoundIconButton(
+      floatingActionButton: AddIconButton(
         onPressed: () => showMyDialog(
           context,
           ColumnModal(
-            title: 'New prayer',
-            hintText: 'Enter title of prayer',
+            title: 'New Column',
+            hintText: 'Enter title of column',
             buttonText: 'Add',
             onPressed: () {
               String prayerText = modalController.text.isNotEmpty
@@ -169,8 +152,6 @@ class _MyDeskState extends State<MyDesk> {
             controller: modalController,
           ),
         ),
-
-        iconPath: 'assets/icons/Plus.svg',
       ),
     );
   }
