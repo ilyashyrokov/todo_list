@@ -49,6 +49,7 @@ class _DeskCardState extends State<DeskCard>
       _controller.text = widget.text;
     }
   }
+
   @override
   void initState() {
     super.initState();
@@ -94,14 +95,15 @@ class _DeskCardState extends State<DeskCard>
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        DeleteSwipeButton(onTap: widget.onDelete,),
+        DeleteSwipeButton(onTap: widget.onDelete),
         GestureDetector(
           onHorizontalDragUpdate: (details) {
             setState(() {
               _dragOffset += details.delta.dx;
               if (_dragOffset > 0) _dragOffset = 0;
-              if (_dragOffset < _maxDragOffset - 20)
+              if (_dragOffset < _maxDragOffset - 20) {
                 _dragOffset = _maxDragOffset - 20;
+              }
             });
           },
           onHorizontalDragEnd: (details) {
@@ -135,7 +137,8 @@ class _DeskCardState extends State<DeskCard>
                   cursorColor: AppColors.error,
                   enabled: !widget.isDisabled,
                   style: AppTextStyles.headline1.copyWith(
-                      color: AppColors.gray800),
+                    color: AppColors.gray800,
+                  ),
                 ),
               ),
             ),

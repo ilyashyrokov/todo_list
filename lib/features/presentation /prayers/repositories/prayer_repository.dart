@@ -10,7 +10,7 @@ class PrayerRepository {
   String _getPrefsKey(String email, Key deskKey) {
     String keyString = '';
     if (deskKey is ValueKey) {
-      keyString = (deskKey as ValueKey).value.toString();
+      keyString = (deskKey).value.toString();
     }
     return '$_keyPrefix${email}_$keyString';
   }

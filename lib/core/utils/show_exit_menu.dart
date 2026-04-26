@@ -9,11 +9,9 @@ import 'package:todo_list/features/presentation%20/auth/screens/login/login_scre
 void showActionSheet(BuildContext context) {
   showCupertinoModalPopup<void>(
     context: context,
-    barrierColor: AppColors.gray800.withOpacity(0.5),
+    barrierColor: AppColors.gray800.withValues(alpha: 0.5),
     builder: (BuildContext context) => CupertinoTheme(
-      data: const CupertinoThemeData(
-        brightness: Brightness.dark,
-      ),
+      data: const CupertinoThemeData(brightness: Brightness.dark),
       child: CupertinoActionSheet(
         title: Text(
           'Are you sure you want to log out?',

@@ -106,8 +106,9 @@ class _ColumnCardState extends State<ColumnCard>
             setState(() {
               _dragOffset += details.delta.dx;
               if (_dragOffset > 0) _dragOffset = 0;
-              if (_dragOffset < _maxDragOffset - 20)
+              if (_dragOffset < _maxDragOffset - 20) {
                 _dragOffset = _maxDragOffset - 20;
+              }
             });
           },
           onHorizontalDragEnd: (details) {

@@ -10,8 +10,6 @@ import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
 import 'package:todo_list/features/presentation%20/auth/screens/registration/get_started_screen.dart';
 import 'package:todo_list/features/presentation%20/auth/screens/registration/registration_screen.dart';
-import 'package:todo_list/features/presentation%20/main_screen.dart';
-
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -80,23 +78,27 @@ class _LoginScreenState extends State<LoginScreen> {
                     AppInput(
                       type: AppInputType.email,
                       controller: _emailController,
-                      onValidated: (valid) => setState(() => _isEmailValid = valid),
+                      onValidated: (valid) =>
+                          setState(() => _isEmailValid = valid),
                     ),
                     const SizedBox(height: 34),
                     AppInput(
                       type: AppInputType.password,
                       controller: _passwordController,
-                      onValidated: (valid) => setState(() => _isPasswordValid = valid),
+                      onValidated: (valid) =>
+                          setState(() => _isPasswordValid = valid),
                     ),
                     const SizedBox(height: 50),
                     PrimaryButton(
                       isLoading: authProvider.isLoading,
                       onPressed: () async {
                         if (_isFormValid) {
-                          final success = await context.read<AuthProvider>().login(
-                            _emailController.text,
-                            _passwordController.text,
-                          );
+                          final success = await context
+                              .read<AuthProvider>()
+                              .login(
+                                _emailController.text,
+                                _passwordController.text,
+                              );
                           if (!context.mounted) return;
 
                           if (success) {
@@ -136,7 +138,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const RegistrationScreen(),
+                                builder: (context) =>
+                                    const RegistrationScreen(),
                               ),
                             );
                           },

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 void showFocusedItem(
-    BuildContext context,
-    BuildContext itemContext,
-    Widget itemWidget,
-    ) {
+  BuildContext context,
+  BuildContext itemContext,
+  Widget itemWidget,
+) {
   final renderBox = itemContext.findRenderObject() as RenderBox;
 
   final position = renderBox.localToGlobal(Offset.zero);
@@ -14,7 +14,7 @@ void showFocusedItem(
     PageRouteBuilder(
       opaque: false,
       barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.7),
+      barrierColor: Colors.black.withValues(alpha: 0.7),
       pageBuilder: (context, animation, secondaryAnimation) {
         return FadeTransition(
           opacity: animation,
@@ -32,10 +32,7 @@ void showFocusedItem(
                   top: position.dy,
                   width: size.width,
                   height: size.height,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: itemWidget,
-                  ),
+                  child: Material(color: Colors.transparent, child: itemWidget),
                 ),
               ],
             ),
