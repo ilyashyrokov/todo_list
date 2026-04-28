@@ -4,6 +4,7 @@ import 'package:todo_list/core/theme/app_values.dart';
 import 'package:todo_list/core/ui/app_bar/back_app_bar.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/add_icon_button.dart';
 import 'package:todo_list/core/ui/empty_screen_flag/empty_screen_flag.dart';
+import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
 import 'package:todo_list/core/ui/modal/column_modal.dart';
 import 'package:todo_list/core/utils/show_dialog.dart';
 import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
@@ -71,7 +72,12 @@ class _PrayersScreenState extends State<PrayersScreen> {
         child: Consumer<PrayerProvider>(
           builder: (context, provider, child) {
             if (provider.isLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                child: RotatingLoader(
+                  assetPath: 'assets/icons/Loading large dark.svg',
+                  size: 40,
+                ),
+              );
             }
 
             if (provider.prayers.isEmpty) {
