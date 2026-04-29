@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:todo_list/core/state_management/app_state_provider.dart';
 
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/presentation/pages/login/login_screen.dart';
@@ -9,16 +9,20 @@ import 'features/main_screen/presentation/pages/main_screen.dart';
 import 'features/prayers/presentation/providers/prayer_provider.dart';
 
 void main() {
+  final authProvider = AuthProvider(AuthRepositoryImpl());
+  final deskProvider = DeskProvider();
+  final prayerProvider = PrayerProvider();
+
   runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => AuthProvider(AuthRepositoryImpl()),
+    StateProvider<AuthProvider>(
+      notifier: authProvider,
+      child: StateProvider<DeskProvider>(
+        notifier: deskProvider,
+        child: StateProvider<PrayerProvider>(
+          notifier: prayerProvider,
+          child: const MyApp(),
         ),
-        ChangeNotifierProvider(create: (_) => DeskProvider()),
-        ChangeNotifierProvider(create: (_) => PrayerProvider()),
-      ],
-      child: const MyApp(),
+      ),
     ),
   );
 }
@@ -28,24 +32,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authProvider = StateProvider.read<AuthProvider>(context);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: FutureBuilder(
-        future: context.read<AuthProvider>().loadLoginState(),
+        future: authProvider.loadLoginState(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
-
-          return Consumer<AuthProvider>(
-            builder: (context, authProvider, child) {
-              if (authProvider.isLoggedIn) {
-                return const MainScreen();
-              } else {
-                return const LoginScreen();
-              }
-            },
-          );
+          final currentAuth = StateProvider.watch<AuthProvider>(context);
+          if (currentAuth.isLoggedIn) {
+            return const MainScreen();
+          } else {
+            return const LoginScreen();
+          }
         },
       ),
     );

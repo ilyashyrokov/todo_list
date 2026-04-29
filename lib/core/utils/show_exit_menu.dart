@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart';
@@ -10,7 +10,7 @@ void showActionSheet(BuildContext context) {
   showCupertinoModalPopup<void>(
     context: context,
     barrierColor: AppColors.gray800.withValues(alpha: 0.5),
-    builder: (BuildContext context) => CupertinoTheme(
+    builder: (BuildContext dialogContext) => CupertinoTheme(
       data: const CupertinoThemeData(brightness: Brightness.dark),
       child: CupertinoActionSheet(
         title: Text(
@@ -23,9 +23,9 @@ void showActionSheet(BuildContext context) {
             onPressed: () async {
               final navigator = Navigator.of(context);
 
-              await context.read<AuthProvider>().logout();
-
-              if (!context.mounted) return;
+              // Use context from which showActionSheet was called, 
+              // because dialogContext might not have the provider if it's not a child of StateProvider
+              await StateProvider.read<AuthProvider>(context).logout();
 
               navigator.pushReplacement(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
@@ -38,7 +38,7 @@ void showActionSheet(BuildContext context) {
           ),
           CupertinoActionSheetAction(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.pop(dialogContext);
             },
             child: Text(
               'Cancel',

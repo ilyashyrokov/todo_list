@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_values.dart';
 import 'package:todo_list/core/ui/app_bar/back_app_bar.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/add_icon_button.dart';
@@ -39,33 +39,36 @@ class _PrayersScreenState extends State<PrayersScreen> {
   }
 
   Future<void> _loadPrayers() async {
-    final email = context.read<AuthProvider>().userEmail;
+    final email = StateProvider.read<AuthProvider>(context).userEmail;
     if (email != null) {
-      context.read<PrayerProvider>().loadPrayers(email, widget.deskId);
+      StateProvider.read<PrayerProvider>(
+        context,
+      ).loadPrayers(email, widget.deskId);
     }
   }
 
   void _updatePrayer(String id, String newText) {
-    final email = context.read<AuthProvider>().userEmail;
+    final email = StateProvider.read<AuthProvider>(context).userEmail;
     if (email != null) {
-      context.read<PrayerProvider>().updatePrayer(
-        email,
-        widget.deskId,
-        id,
-        newText,
-      );
+      StateProvider.read<PrayerProvider>(
+        context,
+      ).updatePrayer(email, widget.deskId, id, newText);
     }
   }
 
   void _deletePrayer(String id) {
-    final email = context.read<AuthProvider>().userEmail;
+    final email = StateProvider.read<AuthProvider>(context).userEmail;
     if (email != null) {
-      context.read<PrayerProvider>().deletePrayer(email, widget.deskId, id);
+      StateProvider.read<PrayerProvider>(
+        context,
+      ).deletePrayer(email, widget.deskId, id);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final prayerProvider = StateProvider.watch<PrayerProvider>(context);
+
     return Scaffold(
       appBar: BackAppBar(
         title: widget.title,
@@ -73,9 +76,9 @@ class _PrayersScreenState extends State<PrayersScreen> {
       ),
       body: Padding(
         padding: AppValues.screenPadding,
-        child: Consumer<PrayerProvider>(
-          builder: (context, provider, child) {
-            if (provider.isLoading) {
+        child: Builder(
+          builder: (context) {
+            if (prayerProvider.isLoading) {
               return const Center(
                 child: RotatingLoader(
                   assetPath: 'assets/icons/Loading large dark.svg',
@@ -84,17 +87,17 @@ class _PrayersScreenState extends State<PrayersScreen> {
               );
             }
 
-            if (provider.prayers.isEmpty) {
+            if (prayerProvider.prayers.isEmpty) {
               return const EmptyScreenFlag(
                 label: "You haven't created any prayers.",
               );
             }
 
             return ListView.separated(
-              itemCount: provider.prayers.length,
+              itemCount: prayerProvider.prayers.length,
               separatorBuilder: (context, index) => const SizedBox(height: 16),
               itemBuilder: (context, index) {
-                final prayer = provider.prayers[index];
+                final prayer = prayerProvider.prayers[index];
                 return PrayerListItem(
                   prayer: prayer,
                   onDelete: () => _deletePrayer(prayer.id),
@@ -107,36 +110,30 @@ class _PrayersScreenState extends State<PrayersScreen> {
       ),
       floatingActionButton: AddIconButton(
         onPressed: () {
-          final prayerProvider = context.read<PrayerProvider>();
-          final authProvider = context.read<AuthProvider>();
+          final pProvider = StateProvider.read<PrayerProvider>(context);
+          final aProvider = StateProvider.read<AuthProvider>(context);
 
           showMyDialog(
             context,
-            MultiProvider(
-              providers: [
-                ChangeNotifierProvider.value(value: prayerProvider),
-                ChangeNotifierProvider.value(value: authProvider),
-              ],
-              child: ColumnModal(
-                title: 'New prayer',
-                hintText: 'Enter title of prayer',
-                buttonText: 'Add',
-                onPressed: () {
-                  if (modalController.text.isNotEmpty) {
-                    final email = authProvider.userEmail;
-                    if (email != null) {
-                      prayerProvider.addPrayer(
-                        email,
-                        modalController.text,
-                        widget.deskId,
-                      );
-                    }
-                    modalController.clear();
-                    Navigator.of(context).pop();
+            ColumnModal(
+              title: 'New prayer',
+              hintText: 'Enter title of prayer',
+              buttonText: 'Add',
+              onPressed: () {
+                if (modalController.text.isNotEmpty) {
+                  final email = aProvider.userEmail;
+                  if (email != null) {
+                    pProvider.addPrayer(
+                      email,
+                      modalController.text,
+                      widget.deskId,
+                    );
                   }
-                },
-                controller: modalController,
-              ),
+                  modalController.clear();
+                  Navigator.of(context).pop();
+                }
+              },
+              controller: modalController,
             ),
           );
         },

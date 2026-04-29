@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/theme/app_values.dart';
@@ -7,8 +7,7 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
-import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart'
-    show LoginScreen;
+import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
 import 'package:todo_list/features/main_screen/presentation/pages/main_screen.dart';
 
@@ -110,7 +109,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     PrimaryButton(
                       onPressed: () async {
                         if (_isFormValid) {
-                          await context.read<AuthProvider>().signUp(
+                          await StateProvider.read<AuthProvider>(
+                            context,
+                          ).signUp(
                             _nameController.text,
                             _emailController.text,
                             _passwordController.text,

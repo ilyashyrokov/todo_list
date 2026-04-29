@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/ui/buttons/icon_buttons/add_icon_button.dart';
 import 'package:todo_list/core/ui/empty_screen_flag/empty_screen_flag.dart';
 import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
@@ -26,31 +26,31 @@ class _MyDeskState extends State<MyDesk> {
   }
 
   Future<void> _loadDesks() async {
-    final authProvider = context.read<AuthProvider>();
+    final authProvider = StateProvider.read<AuthProvider>(context);
     final email = authProvider.userEmail;
     if (email != null) {
-      context.read<DeskProvider>().loadDesks(email);
+      StateProvider.read<DeskProvider>(context).loadDesks(email);
     }
   }
 
   void updateDeskCard(String id, String newText) {
-    final email = context.read<AuthProvider>().userEmail;
+    final email = StateProvider.read<AuthProvider>(context).userEmail;
     if (email != null) {
-      context.read<DeskProvider>().updateDesk(email, id, newText);
+      StateProvider.read<DeskProvider>(context).updateDesk(email, id, newText);
     }
   }
 
   void addDeskCard(String text) {
-    final email = context.read<AuthProvider>().userEmail;
+    final email = StateProvider.read<AuthProvider>(context).userEmail;
     if (email != null) {
-      context.read<DeskProvider>().addDesk(email, text);
+      StateProvider.read<DeskProvider>(context).addDesk(email, text);
     }
   }
 
   void deleteDeskCard(String id) {
-    final email = context.read<AuthProvider>().userEmail;
+    final email = StateProvider.read<AuthProvider>(context).userEmail;
     if (email != null) {
-      context.read<DeskProvider>().deleteDesk(email, id);
+      StateProvider.read<DeskProvider>(context).deleteDesk(email, id);
     }
   }
 
@@ -62,7 +62,7 @@ class _MyDeskState extends State<MyDesk> {
 
   @override
   Widget build(BuildContext context) {
-    final deskProvider = context.watch<DeskProvider>();
+    final deskProvider = StateProvider.watch<DeskProvider>(context);
     final deskCards = deskProvider.desks;
 
     return Scaffold(
