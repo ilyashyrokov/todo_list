@@ -6,10 +6,8 @@ import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
 import 'package:todo_list/core/ui/modal/column_modal.dart';
 import 'package:todo_list/core/utils/show_dialog.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
-import 'package:todo_list/features/desks/domain/usecases/edit_column.dart';
 import 'package:todo_list/features/desks/presentation/providers/my_desk_provider.dart';
-import 'package:todo_list/features/desks/presentation/widgets/desk_card/desk_card.dart';
-import 'package:todo_list/features/prayers/presentation/pages/prayer_screen.dart';
+import 'package:todo_list/features/desks/presentation/widgets/desk_card/desk_list_item.dart';
 
 class MyDesk extends StatefulWidget {
   const MyDesk({super.key});
@@ -79,7 +77,7 @@ class _MyDeskState extends State<MyDesk> {
               child: Column(
                 children: [
                   if (deskCards.isEmpty)
-                    EmptyScreenFlag(label: "You haven't created any column.")
+                    const EmptyScreenFlag(label: "You haven't created any column.")
                   else
                     Container(
                       clipBehavior: Clip.antiAlias,
@@ -106,41 +104,10 @@ class _MyDeskState extends State<MyDesk> {
                         itemCount: deskCards.length,
                         itemBuilder: (context, index) {
                           final item = deskCards[index];
-
-                          return Builder(
-                            builder: (itemContext) {
-                              return DeskCard(
-                                key: ValueKey(item.id),
-                                cardKey: ValueKey(item.id),
-                                text: item.text,
-                                isAutofocused: false,
-                                controller: TextEditingController(
-                                  text: item.text,
-                                ),
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => PrayersScreen(
-                                        title: item.text,
-                                        deskId: item.id,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                isDisabled: true,
-                                onDelete: () => deleteDeskCard(item.id),
-                                onLongPress: () {
-                                  editColumn(
-                                    context,
-                                    itemContext,
-                                    item,
-                                    onSave: (newText) =>
-                                        updateDeskCard(item.id, newText),
-                                  );
-                                },
-                              );
-                            },
+                          return DeskListItem(
+                            item: item,
+                            onDelete: () => deleteDeskCard(item.id),
+                            onSubmitted: (newText) => updateDeskCard(item.id, newText),
                           );
                         },
                         separatorBuilder: (context, index) =>

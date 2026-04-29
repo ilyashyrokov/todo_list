@@ -8,9 +8,8 @@ import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
 import 'package:todo_list/core/ui/modal/column_modal.dart';
 import 'package:todo_list/core/utils/show_dialog.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
-import 'package:todo_list/features/prayers/domain/usecases/edit_prayer.dart';
 import 'package:todo_list/features/prayers/presentation/providers/prayer_provider.dart';
-import 'package:todo_list/features/prayers/presentation/widgets/prayer_card.dart';
+import 'package:todo_list/features/prayers/presentation/widgets/prayer_list_item.dart';
 
 class PrayersScreen extends StatefulWidget {
   final String title;
@@ -96,29 +95,10 @@ class _PrayersScreenState extends State<PrayersScreen> {
               separatorBuilder: (context, index) => const SizedBox(height: 16),
               itemBuilder: (context, index) {
                 final prayer = provider.prayers[index];
-
-                return Builder(
-                  builder: (itemContext) {
-                    return ColumnCard(
-                      key: ValueKey(prayer.id),
-                      text: prayer.text,
-                      controller: TextEditingController(text: prayer.text),
-                      isDisabled: true,
-                      isAutofocused: false,
-                      onDelete: () => _deletePrayer(prayer.id),
-                      onSubmitted: (newText) =>
-                          _updatePrayer(prayer.id, newText),
-                      onLongPress: () {
-                        editPrayer(
-                          context,
-                          itemContext,
-                          prayer,
-                          onSave: (newText) =>
-                              _updatePrayer(prayer.id, newText),
-                        );
-                      },
-                    );
-                  },
+                return PrayerListItem(
+                  prayer: prayer,
+                  onDelete: () => _deletePrayer(prayer.id),
+                  onSubmitted: (newText) => _updatePrayer(prayer.id, newText),
                 );
               },
             );

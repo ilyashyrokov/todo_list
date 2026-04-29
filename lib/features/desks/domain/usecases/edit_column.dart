@@ -15,7 +15,6 @@ Future<void> editColumn(
     DeskCard(
       cardKey: ValueKey(item.id),
       text: item.text,
-      controller: TextEditingController(text: item.text),
       isDisabled: false,
       isAutofocused: true,
       onSubmitted: (value) {

@@ -5,7 +5,7 @@ import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/ui/delete_swipe_button/delete_swipe_button.dart';
 import 'package:todo_list/features/prayers/presentation/widgets/prayer_statistics.dart';
 
-class ColumnCard extends StatefulWidget {
+class PrayerCard extends StatefulWidget {
   final String text;
   final String membersCount;
   final String completeCount;
@@ -18,12 +18,12 @@ class ColumnCard extends StatefulWidget {
   final VoidCallback? onDelete;
   final ValueChanged<String>? onSubmitted;
 
-  const ColumnCard({
+  const PrayerCard({
     super.key,
     required this.text,
     this.onTap,
     this.onLongPress,
-    required this.controller,
+    this.controller,
     required this.isDisabled,
     this.cardKey,
     this.onDelete,
@@ -34,10 +34,10 @@ class ColumnCard extends StatefulWidget {
   });
 
   @override
-  State<ColumnCard> createState() => _ColumnCardState();
+  State<PrayerCard> createState() => _PrayerCardState();
 }
 
-class _ColumnCardState extends State<ColumnCard>
+class _PrayerCardState extends State<PrayerCard>
     with SingleTickerProviderStateMixin {
   late TextEditingController _controller;
   double _dragOffset = 0;
@@ -47,7 +47,7 @@ class _ColumnCardState extends State<ColumnCard>
   late Animation<double> _animation;
 
   @override
-  void didUpdateWidget(covariant ColumnCard oldWidget) {
+  void didUpdateWidget(covariant PrayerCard oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (widget.text != oldWidget.text) {

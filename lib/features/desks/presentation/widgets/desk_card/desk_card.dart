@@ -20,7 +20,7 @@ class DeskCard extends StatefulWidget {
     required this.text,
     this.onTap,
     this.onLongPress,
-    required this.controller,
+    this.controller,
     required this.isDisabled,
     required this.cardKey,
     this.onDelete,
