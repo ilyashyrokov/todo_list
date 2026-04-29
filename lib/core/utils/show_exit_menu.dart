@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
-import 'package:todo_list/features/presentation%20/auth/provider/auth_provider.dart';
-import 'package:todo_list/features/presentation%20/auth/screens/login/login_screen.dart';
+import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart';
+import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
 
 void showActionSheet(BuildContext context) {
   showCupertinoModalPopup<void>(
