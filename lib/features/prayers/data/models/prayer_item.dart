@@ -4,29 +4,24 @@ import 'package:flutter/material.dart';
 
 class PrayerItem {
   final String id;
-  final Key deskKey;
+  final String deskId;
   final String text;
 
-  PrayerItem({required this.id, required this.text, required this.deskKey});
+  PrayerItem({required this.id, required this.text, required this.deskId});
 
   Map<String, dynamic> toMap() {
-    // Для сохранения Key в SharedPreferences, если это ValueKey, мы можем сохранить его значение
     String keyString = '';
-    if (deskKey is ValueKey) {
-      keyString = (deskKey as ValueKey).value.toString();
+    if (deskId is ValueKey) {
+      keyString = (deskId as ValueKey).value.toString();
     }
-    return {
-      'id': id,
-      'text': text,
-      'deskKey': keyString,
-    };
+    return {'id': id, 'text': text, 'deskId': deskId};
   }
 
   factory PrayerItem.fromMap(Map<String, dynamic> map) {
     return PrayerItem(
       id: map['id'] ?? '',
       text: map['text'] ?? '',
-      deskKey: ValueKey(map['deskKey'] ?? ''),
+      deskId: map['deskId'] ?? '',
     );
   }
 

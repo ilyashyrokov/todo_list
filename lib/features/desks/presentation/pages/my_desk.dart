@@ -123,7 +123,7 @@ class _MyDeskState extends State<MyDesk> {
                                     MaterialPageRoute(
                                       builder: (context) => PrayersScreen(
                                         title: item.text,
-                                        deskKey: ValueKey(item.id),
+                                        deskId: item.id,
                                       ),
                                     ),
                                   );

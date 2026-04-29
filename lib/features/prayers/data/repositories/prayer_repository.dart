@@ -1,35 +1,30 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todo_list/features/prayers/data/models/prayer_item.dart';
 
 class PrayerRepository {
   static const String _keyPrefix = 'prayers_';
 
-  String _getPrefsKey(String email, Key deskKey) {
-    String keyString = '';
-    if (deskKey is ValueKey) {
-      keyString = (deskKey).value.toString();
-    }
-    return '$_keyPrefix${email}_$keyString';
+  String _getPrefsKey(String email, String deskId) {
+    return '$_keyPrefix${email}_$deskId';
   }
 
   Future<void> savePrayers(
     String email,
-    Key deskKey,
+    String deskId,
     List<PrayerItem> prayers,
   ) async {
     final prefs = await SharedPreferences.getInstance();
     final String encodedData = json.encode(
       prayers.map((prayer) => prayer.toMap()).toList(),
     );
-    await prefs.setString(_getPrefsKey(email, deskKey), encodedData);
+    await prefs.setString(_getPrefsKey(email, deskId), encodedData);
   }
 
-  Future<List<PrayerItem>> loadPrayers(String email, Key deskKey) async {
+  Future<List<PrayerItem>> loadPrayers(String email, String deskId) async {
     final prefs = await SharedPreferences.getInstance();
-    final String? encodedData = prefs.getString(_getPrefsKey(email, deskKey));
+    final String? encodedData = prefs.getString(_getPrefsKey(email, deskId));
     if (encodedData == null) return [];
 
     final List<dynamic> decodedData = json.decode(encodedData);
@@ -38,15 +33,15 @@ class PrayerRepository {
 
   Future<void> updatePrayers(
     String email,
-    Key deskKey,
+    String deskId,
     PrayerItem updatedPrayer,
   ) async {
-    List<PrayerItem> prayers = await loadPrayers(email, deskKey);
+    List<PrayerItem> prayers = await loadPrayers(email, deskId);
     final index = prayers.indexWhere((prayer) => prayer.id == updatedPrayer.id);
 
     if (index != -1) {
       prayers[index] = updatedPrayer;
-      await savePrayers(email, deskKey, prayers);
+      await savePrayers(email, deskId, prayers);
     }
   }
 }

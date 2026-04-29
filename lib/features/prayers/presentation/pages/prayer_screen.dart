@@ -14,9 +14,9 @@ import 'package:todo_list/features/prayers/presentation/widgets/prayer_card.dart
 
 class PrayersScreen extends StatefulWidget {
   final String title;
-  final Key deskKey;
+  final String deskId;
 
-  const PrayersScreen({super.key, required this.title, required this.deskKey});
+  const PrayersScreen({super.key, required this.title, required this.deskId});
 
   @override
   State<PrayersScreen> createState() => _PrayersScreenState();
@@ -42,7 +42,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
   Future<void> _loadPrayers() async {
     final email = context.read<AuthProvider>().userEmail;
     if (email != null) {
-      context.read<PrayerProvider>().loadPrayers(email, widget.deskKey);
+      context.read<PrayerProvider>().loadPrayers(email, widget.deskId);
     }
   }
 
@@ -51,7 +51,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
     if (email != null) {
       context.read<PrayerProvider>().updatePrayer(
         email,
-        widget.deskKey,
+        widget.deskId,
         id,
         newText,
       );
@@ -61,7 +61,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
   void _deletePrayer(String id) {
     final email = context.read<AuthProvider>().userEmail;
     if (email != null) {
-      context.read<PrayerProvider>().deletePrayer(email, widget.deskKey, id);
+      context.read<PrayerProvider>().deletePrayer(email, widget.deskId, id);
     }
   }
 
@@ -148,7 +148,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
                       prayerProvider.addPrayer(
                         email,
                         modalController.text,
-                        widget.deskKey,
+                        widget.deskId,
                       );
                     }
                     modalController.clear();
