@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:todo_list/features/prayers/data/models/prayer_item.dart';
 import 'package:todo_list/features/prayers/data/repositories/prayer_repository.dart';
-import 'package:todo_list/features/prayers/models/prayer_item.dart';
 
 class PrayerProvider with ChangeNotifier {
   final PrayerRepository _storage = PrayerRepository();

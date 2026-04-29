@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todo_list/features/prayers/models/prayer_item.dart';
+import 'package:todo_list/features/prayers/data/models/prayer_item.dart';
 
 class PrayerRepository {
   static const String _keyPrefix = 'prayers_';
