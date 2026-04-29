@@ -88,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onValidated: (valid) =>
                           setState(() => _isPasswordValid = valid),
                     ),
-                    const SizedBox(height: 50),
+                    const SizedBox(height: 42),
                     PrimaryButton(
                       isLoading: authProvider.isLoading,
                       onPressed: () async {
@@ -118,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           }
                         }
                       },
-                      label: 'Log in',
+                      label: 'Confirm',
                       size: ButtonSize.large,
                       isDisabled: !_isFormValid,
                     ),

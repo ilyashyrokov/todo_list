@@ -121,94 +121,85 @@ class _AppInputState extends State<AppInput> {
 
     return SizedBox(
       width: 327.0,
-      height: 76,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             widget.labelText ?? _getDefaultLabel(),
             style: AppTextStyles.headline4.copyWith(color: AppColors.gray700),
           ),
-
-          Expanded(
-            child: TextField(
-              controller: _controller,
-              focusNode: _focusNode,
-              enabled: !widget.disabled,
-              obscureText: isPassword ? _isObscured : false,
-              obscuringCharacter: '*',
-              cursorColor: AppColors.error,
-              keyboardType: _getKeyboardType(),
-              style: AppTextStyles.body2.copyWith(color: mainColor),
-              onChanged: widget.onChanged,
-              onSubmitted: widget.onSubmitted,
-              decoration: InputDecoration(
-                hintText: widget.hintText ?? _getDefaultHint(),
-                labelText: null,
-                floatingLabelBehavior: FloatingLabelBehavior.never,
-                errorText: null,
-                isDense: true,
-                contentPadding: const EdgeInsets.only(top: 10, bottom: 10),
-
-                hintStyle: AppTextStyles.body2.copyWith(color: hintColor),
-
-                disabledBorder: const UnderlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.gray500),
+          TextField(
+            controller: _controller,
+            focusNode: _focusNode,
+            enabled: !widget.disabled,
+            obscureText: isPassword ? _isObscured : false,
+            obscuringCharacter: '*',
+            cursorColor: AppColors.error,
+            keyboardType: _getKeyboardType(),
+            style: AppTextStyles.body2.copyWith(color: mainColor),
+            onChanged: widget.onChanged,
+            onSubmitted: widget.onSubmitted,
+            decoration: InputDecoration(
+              hintText: widget.hintText ?? _getDefaultHint(),
+              labelText: null,
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              errorText: null,
+              isDense: true,
+              contentPadding: const EdgeInsets.only(top: 4, bottom: 4),
+              hintStyle: AppTextStyles.body2.copyWith(color: hintColor),
+              disabledBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: AppColors.gray500),
+              ),
+              enabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: _errorText != null
+                      ? AppColors.error
+                      : showSuccess
+                      ? AppColors.success
+                      : AppColors.gray600,
+                  width: 1.0,
                 ),
-
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(
-                    color: _errorText != null
-                        ? AppColors.error
-                        : showSuccess
-                        ? AppColors.success
-                        : AppColors.gray600,
-                    width: 1.0,
-                  ),
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: _errorText != null
+                      ? AppColors.error
+                      : showSuccess
+                      ? AppColors.success
+                      : AppColors.gray800,
+                  width: 1.0,
                 ),
-
-                focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(
-                    color: _errorText != null
-                        ? AppColors.error
-                        : showSuccess
-                        ? AppColors.success
-                        : AppColors.gray800,
-                    width: 1.0,
-                  ),
-                ),
-
-                suffixIcon: AppInputSuffixIcon(
-                  disabled: widget.disabled,
-                  isPassword: isPassword,
-                  isObscured: _isObscured,
-                  showSuccess: showSuccess,
-                  color: mainColor,
-                  onToggleVisibility: () {
-                    setState(() {
-                      _isObscured = !_isObscured;
-                    });
-                  },
-                ),
-
-                suffixIconConstraints: const BoxConstraints(
-                  minHeight: 20,
-                  minWidth: 20,
-                ),
+              ),
+              suffixIcon: AppInputSuffixIcon(
+                disabled: widget.disabled,
+                isPassword: isPassword,
+                isObscured: _isObscured,
+                showSuccess: showSuccess,
+                color: mainColor,
+                onToggleVisibility: () {
+                  setState(() {
+                    _isObscured = !_isObscured;
+                  });
+                },
+              ),
+              suffixIconConstraints: const BoxConstraints(
+                minHeight: 20,
+                minWidth: 20,
               ),
             ),
           ),
-
-          SizedBox(
-            height: 16,
-            child: Text(
-              widget.disabled ? '' : (_errorText ?? ''),
-              style: AppTextStyles.body4.copyWith(
-                color: AppColors.error,
-                height: 1.0,
+          if (_errorText != null && !widget.disabled)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                _errorText!,
+                style: AppTextStyles.body4.copyWith(
+                  color: AppColors.error,
+                  height: 1.0,
+                ),
               ),
             ),
-          ),
         ],
       ),
     );
