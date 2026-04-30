@@ -1,4 +1,6 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:todo_list/core/router/app_router.gr.dart';
 import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
@@ -7,10 +9,9 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
-import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
-import 'package:todo_list/features/main_screen/presentation/pages/main_screen.dart';
 
+@RoutePage()
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
 
@@ -118,12 +119,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           );
                           if (!context.mounted) return;
 
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const MainScreen(),
-                            ),
-                          );
+                          context.router.replaceAll([const MainRoute()]);
                         }
                       },
                       label: 'Register',
@@ -143,12 +139,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         const SizedBox(width: 8),
                         CustomTextButton(
                           onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const LoginScreen(),
-                              ),
-                            );
+                            context.router.replace(const LoginRoute());
                           },
                           label: 'Log in',
                           isDisabled: false,

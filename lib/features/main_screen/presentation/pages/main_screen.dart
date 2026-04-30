@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/theme/app_values.dart';
 import 'package:todo_list/core/ui/app_bar/exit_app_bar.dart';
@@ -6,6 +7,7 @@ import 'package:todo_list/core/utils/show_exit_menu.dart';
 import 'package:todo_list/features/desks/presentation/pages/my_desk.dart';
 import 'package:todo_list/features/desks/users_desk/users_desk.dart';
 
+@RoutePage()
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 

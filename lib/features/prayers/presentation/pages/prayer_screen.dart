@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_values.dart';
@@ -11,6 +12,7 @@ import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart
 import 'package:todo_list/features/prayers/presentation/providers/prayer_provider.dart';
 import 'package:todo_list/features/prayers/presentation/widgets/prayer_list_item.dart';
 
+@RoutePage()
 class PrayersScreen extends StatefulWidget {
   final String title;
   final String deskId;
@@ -72,7 +74,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
     return Scaffold(
       appBar: BackAppBar(
         title: widget.title,
-        onPressed: () => Navigator.pop(context),
+        onPressed: () => context.router.back(),
       ),
       body: Padding(
         padding: AppValues.screenPadding,
@@ -130,7 +132,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
                     );
                   }
                   modalController.clear();
-                  Navigator.of(context).pop();
+                  context.router.back();
                 }
               },
               controller: modalController,

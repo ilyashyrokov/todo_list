@@ -1,4 +1,6 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:todo_list/core/router/app_router.gr.dart';
 import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
@@ -7,10 +9,9 @@ import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
-import 'package:todo_list/features/auth/presentation/pages/registration/get_started_screen.dart';
-import 'package:todo_list/features/auth/presentation/pages/registration/registration_screen.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
 
+@RoutePage()
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -93,20 +94,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       isLoading: authProvider.isLoading,
                       onPressed: () async {
                         if (_isFormValid) {
-                          final success = await StateProvider.read<AuthProvider>(context)
-                              .login(
+                          final success =
+                              await StateProvider.read<AuthProvider>(
+                                context,
+                              ).login(
                                 _emailController.text,
                                 _passwordController.text,
                               );
                           if (!context.mounted) return;
 
                           if (success) {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const GetStartedScreen(),
-                              ),
-                            );
+                            context.router.replace(const GetStartedRoute());
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
@@ -134,13 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(width: 8),
                         CustomTextButton(
                           onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    const RegistrationScreen(),
-                              ),
-                            );
+                            context.router.replace(const RegistrationRoute());
                           },
                           label: 'Sign up',
                           isDisabled: false,

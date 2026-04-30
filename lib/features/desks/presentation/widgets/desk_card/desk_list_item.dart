@@ -1,8 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:todo_list/core/router/app_router.gr.dart';
 import 'package:todo_list/features/desks/domain/entities/desk_item.dart';
 import 'package:todo_list/features/desks/domain/usecases/edit_column.dart';
 import 'package:todo_list/features/desks/presentation/widgets/desk_card/desk_card.dart';
-import 'package:todo_list/features/prayers/presentation/pages/prayer_screen.dart';
 
 class DeskListItem extends StatefulWidget {
   final DeskItem item;
@@ -52,13 +53,10 @@ class _DeskListItemState extends State<DeskListItem> {
       controller: _controller,
       isAutofocused: false,
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => PrayersScreen(
-              title: widget.item.text,
-              deskId: widget.item.id,
-            ),
+        context.router.push(
+          PrayersRoute(
+            title: widget.item.text,
+            deskId: widget.item.id,
           ),
         );
       },

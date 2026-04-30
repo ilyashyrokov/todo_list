@@ -1,9 +1,10 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:todo_list/core/router/app_router.gr.dart';
 import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'package:todo_list/core/theme/app_colors.dart';
 import 'package:todo_list/core/theme/app_text_styles.dart';
-import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
 
 void showActionSheet(BuildContext context) {
@@ -21,15 +22,9 @@ void showActionSheet(BuildContext context) {
           CupertinoActionSheetAction(
             isDestructiveAction: true,
             onPressed: () async {
-              final navigator = Navigator.of(context);
-
-              // Use context from which showActionSheet was called, 
-              // because dialogContext might not have the provider if it's not a child of StateProvider
               await StateProvider.read<AuthProvider>(context).logout();
-
-              navigator.pushReplacement(
-                MaterialPageRoute(builder: (_) => const LoginScreen()),
-              );
+              if (!context.mounted) return;
+              context.router.replaceAll([const LoginRoute()]);
             },
             child: Text(
               'Log out',
