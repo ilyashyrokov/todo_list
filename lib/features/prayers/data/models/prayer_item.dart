@@ -10,10 +10,7 @@ class PrayerItem {
   PrayerItem({required this.id, required this.text, required this.deskId});
 
   Map<String, dynamic> toMap() {
-    String keyString = '';
-    if (deskId is ValueKey) {
-      keyString = (deskId as ValueKey).value.toString();
-    }
+    if (deskId is ValueKey) {}
     return {'id': id, 'text': text, 'deskId': deskId};
   }
 
