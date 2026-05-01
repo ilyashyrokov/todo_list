@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:todo_list/features/prayers/data/models/prayer_item.dart';
-import 'package:todo_list/features/prayers/domain/usecases/edit_prayer.dart';
+import 'package:todo_list/features/prayers/domain/entities/prayer_item.dart';
+import 'package:todo_list/features/prayers/presentation/utils/edit_prayer.dart';
 import 'package:todo_list/features/prayers/presentation/widgets/prayer_card.dart';
 
 class PrayerListItem extends StatefulWidget {

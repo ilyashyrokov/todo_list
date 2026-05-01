@@ -4,14 +4,16 @@ import 'package:todo_list/core/state_management/app_state_provider.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/presentation/pages/login/login_screen.dart';
 import 'features/auth/presentation/provider/auth_provider.dart';
+import 'features/desks/data/repositories/desk_repository_impl.dart';
 import 'features/desks/presentation/providers/my_desk_provider.dart';
 import 'features/main_screen/presentation/pages/main_screen.dart';
+import 'features/prayers/data/repositories/prayer_repository_impl.dart';
 import 'features/prayers/presentation/providers/prayer_provider.dart';
 
 void main() {
   final authProvider = AuthProvider(AuthRepositoryImpl());
-  final deskProvider = DeskProvider();
-  final prayerProvider = PrayerProvider();
+  final deskProvider = DeskProvider(DeskRepositoryImpl());
+  final prayerProvider = PrayerProvider(PrayerRepositoryImpl());
 
   runApp(
     StateProvider<AuthProvider>(

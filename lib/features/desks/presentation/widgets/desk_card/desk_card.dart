@@ -58,6 +58,11 @@ class _DeskCardState extends State<DeskCard>
       duration: const Duration(milliseconds: 200),
     );
     _animation = _animationController.drive(Tween<double>(begin: 0, end: 0));
+    _animationController.addListener(() {
+      setState(() {
+        _dragOffset = _animation.value;
+      });
+    });
 
     if (widget.controller != null) {
       _controller = widget.controller!;
@@ -75,11 +80,6 @@ class _DeskCardState extends State<DeskCard>
     );
     _animationController.reset();
     _animationController.forward();
-    _animationController.addListener(() {
-      setState(() {
-        _dragOffset = _animation.value;
-      });
-    });
   }
 
   @override

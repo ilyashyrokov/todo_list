@@ -36,7 +36,7 @@ class AppInputSuffixIcon extends StatelessWidget {
                 : 'assets/icons/eye closed.svg',
             width: 20,
             height: 20,
-            colorFilter: ColorFilter.mode(AppColors.gray600, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(AppColors.gray600, BlendMode.srcIn),
           ),
         ),
       );
@@ -60,13 +60,10 @@ class AppInputSuffixIcon extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: icons,
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: icons,
     );
   }
 }

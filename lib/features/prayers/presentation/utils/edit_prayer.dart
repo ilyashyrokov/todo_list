@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:todo_list/core/utils/show_focused_item.dart';
-import 'package:todo_list/features/prayers/data/models/prayer_item.dart';
+import 'package:todo_list/features/prayers/domain/entities/prayer_item.dart';
 import 'package:todo_list/features/prayers/presentation/widgets/prayer_card.dart';
 
 Future<void> editPrayer(

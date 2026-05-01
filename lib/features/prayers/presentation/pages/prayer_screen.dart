@@ -8,6 +8,7 @@ import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
 import 'package:todo_list/core/ui/modal/column_modal.dart';
 import 'package:todo_list/core/utils/show_dialog.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
+import 'package:todo_list/features/prayers/domain/entities/prayer_item.dart';
 import 'package:todo_list/features/prayers/presentation/providers/prayer_provider.dart';
 import 'package:todo_list/features/prayers/presentation/widgets/prayer_list_item.dart';
 

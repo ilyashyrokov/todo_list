@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 class PrayerItem {
   final String id;
   final String deskId;
@@ -10,7 +8,6 @@ class PrayerItem {
   PrayerItem({required this.id, required this.text, required this.deskId});
 
   Map<String, dynamic> toMap() {
-    if (deskId is ValueKey) {}
     return {'id': id, 'text': text, 'deskId': deskId};
   }
 

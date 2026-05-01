@@ -77,7 +77,9 @@ class _MyDeskState extends State<MyDesk> {
               child: Column(
                 children: [
                   if (deskCards.isEmpty)
-                    const EmptyScreenFlag(label: "You haven't created any column.")
+                    const EmptyScreenFlag(
+                      label: "You haven't created any column.",
+                    )
                   else
                     Container(
                       clipBehavior: Clip.antiAlias,
@@ -107,7 +109,8 @@ class _MyDeskState extends State<MyDesk> {
                           return DeskListItem(
                             item: item,
                             onDelete: () => deleteDeskCard(item.id),
-                            onSubmitted: (newText) => updateDeskCard(item.id, newText),
+                            onSubmitted: (newText) =>
+                                updateDeskCard(item.id, newText),
                           );
                         },
                         separatorBuilder: (context, index) =>
@@ -126,10 +129,10 @@ class _MyDeskState extends State<MyDesk> {
             hintText: 'Enter title of column',
             buttonText: 'Add',
             onPressed: () {
-              String prayerText = modalController.text.isNotEmpty
+              String deskTitle = modalController.text.isNotEmpty
                   ? modalController.text
-                  : 'Prayer ${deskCards.length + 1}';
-              addDeskCard(prayerText);
+                  : 'Column ${deskCards.length + 1}';
+              addDeskCard(deskTitle);
               Navigator.of(context).pop();
               modalController.clear();
             },

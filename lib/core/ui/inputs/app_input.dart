@@ -138,7 +138,15 @@ class _AppInputState extends State<AppInput> {
             cursorColor: AppColors.error,
             keyboardType: _getKeyboardType(),
             style: AppTextStyles.body2.copyWith(color: mainColor),
-            onChanged: widget.onChanged,
+            onChanged: (value) {
+              widget.onChanged?.call(value);
+              // Валидация при вводе пароля
+              if (isPassword) {
+                _validate(showError: true);
+              } else if (_wasTouched) {
+                _validate(showError: true);
+              }
+            },
             onSubmitted: widget.onSubmitted,
             decoration: InputDecoration(
               hintText: widget.hintText ?? _getDefaultHint(),
@@ -146,7 +154,7 @@ class _AppInputState extends State<AppInput> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
               errorText: null,
               isDense: true,
-              contentPadding: const EdgeInsets.only(top: 4, bottom: 4),
+              contentPadding: const EdgeInsets.only(top: 8, bottom: 8),
               hintStyle: AppTextStyles.body2.copyWith(color: hintColor),
               disabledBorder: const UnderlineInputBorder(
                 borderSide: BorderSide(color: AppColors.gray500),

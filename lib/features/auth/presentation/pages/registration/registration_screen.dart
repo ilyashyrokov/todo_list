@@ -8,8 +8,8 @@ import 'package:todo_list/core/ui/buttons/custom_text_button.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/features/auth/presentation/pages/login/login_screen.dart';
+import 'package:todo_list/features/auth/presentation/pages/registration/get_started_screen.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
-import 'package:todo_list/features/main_screen/presentation/pages/main_screen.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -121,7 +121,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const MainScreen(),
+                              builder: (context) => const GetStartedScreen(),
                             ),
                           );
                         }

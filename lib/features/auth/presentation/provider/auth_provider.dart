@@ -32,6 +32,11 @@ class AuthProvider extends ChangeNotifier {
       UserModel(name: name, email: email, password: password),
     );
 
+    _userName = name;
+    _userEmail = email;
+    _isLoggedIn = true;
+    await _saveLoginState(true, email);
+
     _isLoading = false;
     notifyListeners();
   }
