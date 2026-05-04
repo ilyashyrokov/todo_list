@@ -73,53 +73,52 @@ class _MyDeskState extends State<MyDesk> {
                 size: 40,
               ),
             )
-          : SingleChildScrollView(
-              child: Column(
-                children: [
-                  if (deskCards.isEmpty)
-                    const EmptyScreenFlag(
-                      label: "You haven't created any column.",
-                    )
-                  else
-                    Container(
-                      clipBehavior: Clip.antiAlias,
-                      constraints: const BoxConstraints(
-                        maxWidth: double.infinity,
-                        maxHeight: 388,
-                      ),
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.vertical(
-                          bottom: Radius.circular(24),
+          : deskCards.isEmpty
+              ? const EmptyScreenFlag(
+                  label: "You haven't created any column.",
+                )
+              : SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Container(
+                        clipBehavior: Clip.antiAlias,
+                        constraints: const BoxConstraints(
+                          maxWidth: double.infinity,
+                          maxHeight: 388,
                         ),
-                        image: DecorationImage(
-                          alignment: Alignment.topCenter,
-                          fit: BoxFit.fitWidth,
-                          image: AssetImage('assets/images/Mask group.png'),
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.vertical(
+                            bottom: Radius.circular(24),
+                          ),
+                          image: DecorationImage(
+                            alignment: Alignment.topCenter,
+                            fit: BoxFit.fitWidth,
+                            image: AssetImage('assets/images/Mask group.png'),
+                          ),
+                        ),
+                        child: ListView.separated(
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 26,
+                            vertical: 24,
+                          ),
+                          itemCount: deskCards.length,
+                          itemBuilder: (context, index) {
+                            final item = deskCards[index];
+                            return DeskListItem(
+                              item: item,
+                              onDelete: () => deleteDeskCard(item.id),
+                              onSubmitted: (newText) =>
+                                  updateDeskCard(item.id, newText),
+                            );
+                          },
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(height: 12),
                         ),
                       ),
-                      child: ListView.separated(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 26,
-                          vertical: 24,
-                        ),
-                        itemCount: deskCards.length,
-                        itemBuilder: (context, index) {
-                          final item = deskCards[index];
-                          return DeskListItem(
-                            item: item,
-                            onDelete: () => deleteDeskCard(item.id),
-                            onSubmitted: (newText) =>
-                                updateDeskCard(item.id, newText),
-                          );
-                        },
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: 12),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+                    ],
+                  ),
+                ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: AddIconButton(
         onPressed: () => showMyDialog(

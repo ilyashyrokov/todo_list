@@ -32,6 +32,8 @@ class ExtraSmallRoundIconButton extends StatelessWidget {
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(0),
           padding: WidgetStateProperty.all(EdgeInsets.zero),
+          minimumSize: WidgetStateProperty.all(Size.zero),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
             if (isDisabled) {
               return AppColors.gray300;

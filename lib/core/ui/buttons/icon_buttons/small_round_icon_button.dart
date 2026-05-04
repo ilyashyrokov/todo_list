@@ -20,37 +20,43 @@ class SmallRoundIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 42,
-      height: 42,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [AppEffects.shadow1],
-      ),
-      child: ElevatedButton(
-        onPressed: (isDisabled || isLoading) ? null : onPressed,
-        style: ButtonStyle(
-          elevation: WidgetStateProperty.all(0),
-          padding: WidgetStateProperty.all(EdgeInsets.zero),
-          backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
-            if (isDisabled) {
-              return AppColors.gray300;
-            }
-            if (states.contains(WidgetState.pressed)) {
-              return AppColors.gray500;
-            }
-            return AppColors.gray100;
-          }),
-          shape: WidgetStateProperty.all(const CircleBorder()),
-          splashFactory: NoSplash.splashFactory,
-          overlayColor: WidgetStateProperty.all(Colors.transparent),
+    return Center(
+      child: SizedBox(
+        width: 42,
+        height: 42,
+        child: Container(
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: [AppEffects.shadow1],
+          ),
+          child: ElevatedButton(
+            onPressed: (isDisabled || isLoading) ? null : onPressed,
+            style: ButtonStyle(
+              elevation: WidgetStateProperty.all(0),
+              padding: WidgetStateProperty.all(EdgeInsets.zero),
+              minimumSize: WidgetStateProperty.all(Size.zero),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+                if (isDisabled) {
+                  return AppColors.gray300;
+                }
+                if (states.contains(WidgetState.pressed)) {
+                  return AppColors.gray500;
+                }
+                return AppColors.gray100;
+              }),
+              shape: WidgetStateProperty.all(const CircleBorder()),
+              splashFactory: NoSplash.splashFactory,
+              overlayColor: WidgetStateProperty.all(Colors.transparent),
+            ),
+            child: isLoading
+                ? const RotatingLoader(
+                    assetPath: 'assets/icons/Loading medium dark.svg',
+                    size: 18,
+                  )
+                : SvgPicture.asset(iconPath, width: 18, height: 18),
+          ),
         ),
-        child: isLoading
-            ? const RotatingLoader(
-          assetPath: 'assets/icons/Loading medium dark.svg',
-          size: 18,
-        )
-            : SvgPicture.asset(iconPath, width: 18, height: 18),
       ),
     );
   }

@@ -8,7 +8,6 @@ import 'package:todo_list/core/ui/loaders/rotating_loader.dart';
 import 'package:todo_list/core/ui/modal/column_modal.dart';
 import 'package:todo_list/core/utils/show_dialog.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
-import 'package:todo_list/features/prayers/domain/entities/prayer_item.dart';
 import 'package:todo_list/features/prayers/presentation/providers/prayer_provider.dart';
 import 'package:todo_list/features/prayers/presentation/widgets/prayer_list_item.dart';
 
@@ -75,38 +74,42 @@ class _PrayersScreenState extends State<PrayersScreen> {
         title: widget.title,
         onPressed: () => Navigator.pop(context),
       ),
-      body: Padding(
-        padding: AppValues.screenPadding,
-        child: Builder(
-          builder: (context) {
-            if (prayerProvider.isLoading) {
-              return const Center(
-                child: RotatingLoader(
-                  assetPath: 'assets/icons/Loading large dark.svg',
-                  size: 40,
-                ),
-              );
-            }
-
-            if (prayerProvider.prayers.isEmpty) {
-              return const EmptyScreenFlag(
-                label: "You haven't created any prayers.",
-              );
-            }
-
-            return ListView.separated(
-              itemCount: prayerProvider.prayers.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 16),
-              itemBuilder: (context, index) {
-                final prayer = prayerProvider.prayers[index];
-                return PrayerListItem(
-                  prayer: prayer,
-                  onDelete: () => _deletePrayer(prayer.id),
-                  onSubmitted: (newText) => _updatePrayer(prayer.id, newText),
+      body: Center(
+        child: Padding(
+          padding: AppValues.screenPadding,
+          child: Builder(
+            builder: (context) {
+              if (prayerProvider.isLoading) {
+                return const Center(
+                  child: RotatingLoader(
+                    assetPath: 'assets/icons/Loading large dark.svg',
+                    size: 40,
+                  ),
                 );
-              },
-            );
-          },
+              }
+
+              if (prayerProvider.prayers.isEmpty) {
+                return EmptyScreenFlag(
+                  label: "You haven't created any prayers.",
+                  distance: 46,
+                );
+              }
+
+              return ListView.separated(
+                itemCount: prayerProvider.prayers.length,
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 16),
+                itemBuilder: (context, index) {
+                  final prayer = prayerProvider.prayers[index];
+                  return PrayerListItem(
+                    prayer: prayer,
+                    onDelete: () => _deletePrayer(prayer.id),
+                    onSubmitted: (newText) => _updatePrayer(prayer.id, newText),
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
       floatingActionButton: AddIconButton(

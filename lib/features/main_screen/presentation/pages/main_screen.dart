@@ -45,9 +45,13 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: CustomBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
+          if (index == 0) {
+            setState(() {
+              _currentIndex = index;
+            });
+          } else {
+            showActionSheet(context);
+          }
         },
       ),
     );

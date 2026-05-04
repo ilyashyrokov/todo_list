@@ -15,6 +15,7 @@ class ExitAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Padding(
       padding: AppValues.appBarPadding,
       child: AppBar(
+        automaticallyImplyLeading: false, // Отключаем автоматическую стрелку назад
         title: Text(
           title,
           style: AppTextStyles.title2.copyWith(color: AppColors.gray800),

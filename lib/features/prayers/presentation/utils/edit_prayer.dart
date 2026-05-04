@@ -9,12 +9,19 @@ Future<void> editPrayer(
   PrayerItem item, {
   required Function(String) onSave,
 }) async {
+  final controller = TextEditingController(text: item.text);
+
   showFocusedItem(
     context,
     itemContext,
+    onTapOutside: () {
+      onSave(controller.text);
+      Navigator.pop(context);
+    },
     PrayerCard(
       cardKey: ValueKey(item.id),
       text: item.text,
+      controller: controller,
       isDisabled: false,
       isAutofocused: true,
       onSubmitted: (value) {

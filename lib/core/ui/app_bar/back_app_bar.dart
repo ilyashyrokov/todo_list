@@ -8,26 +8,18 @@ class BackAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final VoidCallback onPressed;
 
-  const BackAppBar({
-    super.key,
-    required this.title,
-    required this.onPressed,
-  });
+  const BackAppBar({super.key, required this.title, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: AppValues.appBarPadding,
       child: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
         centerTitle: true,
         automaticallyImplyLeading: false,
         title: Text(
           title,
-          style: AppTextStyles.title1.copyWith(
-            color: AppColors.gray800,
-          ),
+          style: AppTextStyles.headline1.copyWith(color: AppColors.gray800),
         ),
         leading: SmallRoundIconButton(
           onPressed: onPressed,

@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 void showFocusedItem(
   BuildContext context,
   BuildContext itemContext,
-  Widget itemWidget,
-) {
+  Widget itemWidget, {
+  VoidCallback? onTapOutside,
+}) {
   final renderBox = itemContext.findRenderObject() as RenderBox;
 
   final position = renderBox.localToGlobal(Offset.zero);
@@ -23,10 +24,9 @@ void showFocusedItem(
             body: Stack(
               children: [
                 GestureDetector(
-                  onTap: () => Navigator.pop(context),
+                  onTap: onTapOutside ?? () => Navigator.pop(context),
                   child: Container(color: Colors.transparent),
                 ),
-
                 Positioned(
                   left: position.dx,
                   top: position.dy,

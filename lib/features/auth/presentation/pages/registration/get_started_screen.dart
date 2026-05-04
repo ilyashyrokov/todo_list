@@ -5,7 +5,6 @@ import 'package:todo_list/core/theme/app_text_styles.dart';
 import 'package:todo_list/core/theme/app_values.dart';
 import 'package:todo_list/core/theme/button_size.dart';
 import 'package:todo_list/core/ui/buttons/primary_button.dart';
-import 'package:todo_list/features/main_screen/presentation/pages/main_screen.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -36,10 +35,7 @@ class GetStartedScreen extends StatelessWidget {
             Center(
               child: PrimaryButton(
                 onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) => const MainScreen()),
-                  );
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 },
                 label: 'Get started',
                 size: ButtonSize.large,

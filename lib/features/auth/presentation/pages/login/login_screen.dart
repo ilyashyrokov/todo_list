@@ -9,7 +9,6 @@ import 'package:todo_list/core/ui/buttons/primary_button.dart';
 import 'package:todo_list/core/ui/inputs/app_input.dart';
 import 'package:todo_list/features/auth/presentation/pages/registration/registration_screen.dart';
 import 'package:todo_list/features/auth/presentation/provider/auth_provider.dart';
-import 'package:todo_list/features/main_screen/presentation/pages/main_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -103,12 +102,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (!context.mounted) return;
 
                           if (success) {
-                            Navigator.pushReplacement(
+                            Navigator.of(
                               context,
-                              MaterialPageRoute(
-                                builder: (context) => const MainScreen(),
-                              ),
-                            );
+                            ).popUntil((route) => route.isFirst);
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
